@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Plan — Courtage IARD Grands Comptes — Côte d'Azur 2026-2028</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--bg:#fff;--bg2:#f7f8fa;--bg3:#f0f2f5;--text:#1a1a1a;--text2:#6b7280;--text3:#9ca3af;--border:rgba(0,0,0,.10);--border2:rgba(0,0,0,.18);--blue:#185FA5;--blue-l:#E6F1FB;--blue-d:#0C447C;--amber:#BA7517;--amber-l:#FAEEDA;--green:#3B6D11;--green-l:#EAF3DE;--r:10px;--rs:6px}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;--text:#f0f0f0;--text2:#a0a0a8;--text3:#6c6c74;--border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.22);--blue:#4A9FE0;--blue-l:#0C2840;--blue-d:#90C5F0;--amber:#E0A040;--amber-l:#2C1E00;--green:#6DB040;--green-l:#0F2400}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg3)}
+.header{background:var(--blue-d);color:#fff;padding:24px 40px;display:flex;justify-content:space-between;align-items:flex-end}
+.header-title{font-size:21px;font-weight:700;margin-bottom:3px}
+.header-sub{font-size:13px;opacity:.8}
+.header-badge{background:rgba(255,255,255,.18);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:500;white-space:nowrap}
+.tabs-wrap{background:var(--bg);border-bottom:1px solid var(--border);padding:0 40px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tabs{display:flex;overflow-x:auto}
+.tab-btn{padding:13px 20px;background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;font-size:13px;color:var(--text2);white-space:nowrap;font-weight:500;transition:all .15s}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-btn:hover:not(.active){color:var(--text);background:var(--bg2)}
+.container{max-width:1200px;margin:0 auto;padding:28px 32px}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);padding:16px 18px}
+.kpi-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.kpi-val{font-size:26px;font-weight:600;line-height:1.15}
+.kpi-sub{font-size:11px;color:var(--text3);margin-top:3px}
+.kpi-blue .kpi-val{color:var(--blue-d)}.kpi-amber .kpi-val{color:var(--amber)}.kpi-green .kpi-val{color:var(--green)}
+.card{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.card-title{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}.header{padding:18px 20px;flex-direction:column;gap:10px}.container{padding:14px}}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--bg2);padding:9px 10px;text-align:left;font-weight:600;font-size:11px;color:var(--text2);border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{color:var(--text)}
+td{padding:7px 10px;border-bottom:.5px solid var(--border)}
+tr:hover td{background:var(--bg2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto;border:.5px solid var(--border);border-radius:var(--r)}
+.filter-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.filter-row input,.filter-row select{padding:8px 12px;border:.5px solid var(--border2);border-radius:var(--rs);background:var(--bg);color:var(--text);font-size:13px;outline:none}
+.filter-row input{flex:1;min-width:200px}
+.filter-row input:focus,.filter-row select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:12px;color:var(--text2)}
+.pager button{padding:5px 14px;border:.5px solid var(--border2);border-radius:5px;background:var(--bg);cursor:pointer;font-size:12px;color:var(--text)}
+.pager button:hover:not(:disabled){background:var(--bg2)}
+.pager button:disabled{opacity:.4;cursor:default}
+.plan-year{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.py-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.py-title{font-size:16px;font-weight:600}
+.badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600}
+.badge-blue{background:var(--blue-l);color:var(--blue-d)}.badge-amber{background:var(--amber-l);color:var(--amber)}.badge-green{background:var(--green-l);color:var(--green)}
+.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:700px){.plan-grid{grid-template-columns:1fr 1fr}}
+.plan-cell{background:var(--bg2);border-radius:var(--rs);padding:12px 14px}
+.pc-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.pc-val{font-size:20px;font-weight:600}
+.pc-sub{font-size:10px;color:var(--text3);margin-top:2px}
+.progbar{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:6px}
+.progbar-fill{height:100%;border-radius:3px;background:var(--blue)}
+.plan-desc{font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.7;padding:10px 14px;background:var(--bg2);border-radius:var(--rs);border-left:3px solid var(--blue)}
+.legend-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:12px;color:var(--text2)}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.footer{text-align:center;color:var(--text3);font-size:11px;padding:24px 20px;background:var(--bg);border-top:.5px solid var(--border);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <div class="header-title">Business Plan — Courtage IARD Grands Comptes</div>
+    <div class="header-sub">Côte d'Azur &nbsp;·&nbsp; Top 498 entreprises &nbsp;·&nbsp; Plan de développement 2026 – 2028</div>
+  </div>
+  <div class="header-badge">Confidentiel — Direction Générale</div>
+</div>
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('dash',this)">📊 Tableau de bord</button>
+    <button class="tab-btn" onclick="switchTab('ciblage',this)">🏢 498 Entreprises</button>
+    <button class="tab-btn" onclick="switchTab('plan',this)">📅 Plan 3 ans</button>
+    <button class="tab-btn" onclick="switchTab('secteurs',this)">🏭 Analyse sectorielle</button>
+  </div>
+</div>
+<div class="container">
+
+<div id="tab-dash" class="tab-pane active">
+  <div class="kpi-grid" id="kpi-grid"></div>
+  <div class="two-col">
+    <div class="card"><div class="card-title">Répartition commissions IARD — Top 100</div><div class="legend-row" id="pie-leg"></div><div style="position:relative;height:210px"><canvas id="pieChart"></canvas></div></div>
+    <div class="card"><div class="card-title">Top 8 secteurs — Commission potentielle</div><div style="position:relative;height:250px"><canvas id="sectChart"></canvas></div></div>
+  </div>
+  <div class="card"><div class="card-title">Projection revenus courtage — Plan 3 ans</div><div class="legend-row"><span class="legend-item"><span class="legend-dot" style="background:#185FA5"></span>Commissions récurrentes</span><span class="legend-item"><span class="legend-dot" style="background:#BA7517"></span>Nouvelles conquêtes</span></div><div style="position:relative;height:230px"><canvas id="planChart"></canvas></div></div>
+  <div class="card"><div class="card-title">Top 15 opportunités — Commission IARD estimée / an</div><div class="tbl-wrap"><table id="top15"></table></div></div>
+</div>
+
+<div id="tab-ciblage" class="tab-pane">
+  <div class="filter-row">
+    <input id="searchInput" placeholder="🔍  Rechercher entreprise, ville, secteur..." oninput="applyFilter()">
+    <select id="sectFilter" onchange="applyFilter()"><option value="">Tous les secteurs</option></select>
+    <select id="villeFilter" onchange="applyFilter()"><option value="">Toutes les villes</option></select>
+    <span id="filter-count" style="color:var(--text2);font-size:12px;white-space:nowrap"></span>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th onclick="sortBy('rang')">N° <span id="s-rang"></span></th>
+        <th onclick="sortBy('nom')">Entreprise <span id="s-nom"></span></th>
+        <th onclick="sortBy('secteur')">Secteur <span id="s-secteur"></span></th>
+        <th onclick="sortBy('ville')">Ville <span id="s-ville"></span></th>
+        <th class="num" onclick="sortBy('ca')">CA 2019 <span id="s-ca"></span></th>
+        <th class="num" onclick="sortBy('effectif')">Eff. <span id="s-effectif"></span></th>
+        <th class="num" onclick="sortBy('dab')" style="color:#185FA5">DAB <span id="s-dab"></span></th>
+        <th class="num" onclick="sortBy('rc')" style="color:#BA7517">RC <span id="s-rc"></span></th>
+        <th class="num" onclick="sortBy('do')" style="color:#3B6D11">D&amp;O <span id="s-do"></span></th>
+        <th class="num" onclick="sortBy('fl')" style="color:#993C1D">Flotte <span id="s-fl"></span></th>
+        <th class="num" onclick="sortBy('tot')" style="color:#185FA5">Total/an <span id="s-tot"></span></th>
+      </tr></thead>
+      <tbody id="main-tbody"></tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <button id="btn-prev" onclick="changePage(-1)">&#8249; Précédent</button>
+    <span id="page-info"></span>
+    <button id="btn-next" onclick="changePage(1)">Suivant &#8250;</button>
+  </div>
+</div>
+
+<div id="tab-plan" class="tab-pane">
+  <div class="kpi-grid" id="plan-kpi"></div>
+  <div id="plan-years"></div>
+</div>
+
+<div id="tab-secteurs" class="tab-pane">
+  <div id="sect-content"></div>
+</div>
+
+</div>
+<div class="footer">Business Plan Courtage IARD Grands Comptes — Côte d'Azur — Généré le <span id="dateGen"></span><br>Données source : Classement Top 500 Entreprises Alpes-Maritimes 2019 · Estimations de primes calculées selon barèmes marché IARD</div>
+
+<script>
+const RAW=[
+[1,'V MANE FILS (GROUPE)','Chimie de Synthèse et Naturelle','Jean MANE',1386594000,5992,'LE BAR SUR LOUP',299504,124793,12000,71155,507453],
+[2,'AMADEUS','Technologies Information - Communication','Gilles FLOYRAC',992798317,4306,'BIOT SOPHIA ANTIPOLIS',95309,89352,12000,51110,247770],
+[3,'GSF (GROUPE SERVICE FRANCE)','Services - Nettoyage des bâtiments','Jean Louis NOISIEZ',940392000,35611,'BIOT',112847,84635,12000,422845,632327],
+[4,'VIRBAC (GROUPE)','Chimie de Synthèse et Naturelle','Sébastien HURON',938300000,4800,'CARROS',202673,84447,12000,57000,356120],
+[5,'VINCI Autoroutes / Réseau ESCOTA','Transports','Pierre COPPEY (Pdt) Blaise RAPIOR (Dg)',786000000,1100,'MANDELIEU LA NAPOULE',94320,70740,12000,13015,190075],
+[6,'ROBERTET (GROUPE)','Chimie de Synthèse et Naturelle','Philippe MAUBERT',554000000,1850,'GRASSE',119664,49860,12000,21945,203469],
+[7,'KONE','Industrie - Ascenseurs, transports guidés','Guillaume FOURNIER FAVRE',486677904,2772,'NICE',105122,43801,12000,32870,193793],
+[8,'MICROMANIA','Commerce de détail - Informatique','Nicolas BERTRAND',483352555,1631,'VALBONNE',69603,43502,12000,19285,144389],
+[9,'CREDIT AGRICOLE PROVENCE CA','Activités financières et d\'assurances','Andrée SAMAT (Pdte) José SANTUCCI (Dg)',474000000,2674,'ST LAURENT DU VAR',28440,42660,12000,31730,114830],
+[10,'BANQUE POPULAIRE MEDITERRANEE','Activités financières et d\'assurances','Christophe BOSSON',372049000,2096,'NICE',22323,33484,12000,24890,92697],
+[11,'CAISSE D\'EPARGNE COTE D\'AZUR','Activités financières et d\'assurances','François CODET',358900000,1677,'NICE',21534,32301,12000,19855,85690],
+[12,'SOS OXYGENE PARTICIPATIONS (GROUPE)','Services','Armand PASTOREL',312857138,2335,'NICE',37543,28157,12000,27645,105345],
+[13,'PIERRE HOUE & ASSOCIES (GROUPE) - CAP FUN','Tourisme - Loisirs','Pierre HOUE',299726427,1329,'MOUANS SARTOUX',35967,26975,12000,15770,90713],
+[14,'FAYAT BATIMENT','Btp - Construction','Eric FERRARI',293279000,777,'NICE',63348,26395,12000,9215,110958],
+[15,'AEROPORTS DE LA COTE D\'AZUR (GROUPE)','Transports','Franck GOLDNADEL',289260000,562,'NICE',34711,26033,12000,6650,79395],
+[16,'LUXOTTICA FRANCE','Commerce de gros - Lunetterie','Geoffroy MONZINI',273351000,257,'VALBONNE',39363,24602,12000,3040,79004],
+[17,'AZUR TRUCKS (GROUPE IPPOLITO)','Automobile - Motocycles','Pierre et Marc IPPOLITO',185876598,583,'VILLENEUVE LOUBET',26766,16729,9000,6840,59335],
+[18,'MP SA (GROUPE) *','Automobile - Motocycles','Sylvain MASSA',183134675,176,'CANNES',26371,16482,9000,2090,53944],
+[19,'ARKOPHARMA (GROUPE)','Chimie de Synthèse et Naturelle','Hugues WITVOET',177200000,1151,'CARROS',38275,15948,9000,13585,76808],
+[20,'BYMYCAR COTE D\'AZUR','Automobile - Motocycles','Jean-Louis MOSCA',149843208,194,'VILLENEUVE LOUBET',21577,13486,9000,2280,46343],
+[21,'ISELECTION (GROUPE)','Immobilier','Julien DROUOT-L\'HERMINE',136975000,259,'NICE',8218,12328,9000,3040,32586],
+[22,'CENTRE AUTOMOBILE DE LA RIVIERA CAR','Automobile - Motocycles','Laurent AUTREAU',134713000,154,'NICE',19399,12124,9000,1805,42328],
+[23,'RETIF (GROUPE)','Commerce de gros - Equipements divers','Jacques Tarek GHANDOUR',132787000,602,'VILLENEUVE LOUBET',19121,11951,9000,7125,47197],
+[24,'INTERNATIONAL FLAVORS & FRAGRANCES','Chimie de Synthèse et Naturelle','Christophe LOISEAU',129094236,39,'GRASSE',27884,11618,9000,380,48883],
+[25,'TRIVERIO CONSTRUCTION','Btp - Construction','Laurent NAUCHE',119586000,167,'NICE',25831,10763,9000,1900,47493],
+[26,'SODIREV - LECLERC *','Grande distribution','Thierry CORNAC',115815453,460,'CANNES',16677,10423,9000,5415,41516],
+[27,'RIVIERA TECHNIC','Automobile - Motocycles','Laurent AUTREAU',113280936,121,'MOUGINS',16312,10195,9000,1425,36933],
+[28,'MALONGO','Commerce de gros alimentaire','Jean-Pierre BLANC',109352608,336,'CARROS',15747,9842,9000,3990,38579],
+[29,'SUD EST ASSAINISSEMENT','Environnement','Alexander MALLINSON',108808092,506,'CAGNES SUR MER',15668,9793,9000,5985,40446],
+[30,'SOLPAY','Services aux entreprises','Julien BALAZUN',108587425,20,'LE CANNET',13030,9773,9000,190,31993],
+[31,'COGEDIM MEDITERRANEE','Immobilier','Marc RASPOR',102000000,59,'NICE',6120,9180,9000,665,24965],
+[32,'HYPER GRASSE - LECLERC','Grande distribution','Eric PANGRANI',99718000,276,'GRASSE',14359,8975,5000,3230,31564],
+[33,'DUMEZ COTE D AZUR','Btp - Construction','Laurent NAUCHE',97003000,180,'NICE',20953,8730,5000,2090,36773],
+[34,'MUTUELLES DU SOLEIL','Activités Financières et d\'Assurances','Jean-Pierre GAY',92777695,267,'NICE',5567,8350,5000,3135,22052],
+[35,'AMBROSI EMMI FRANCE','Commerce de gros alimentaire','Eric FOEX',88924170,43,'NICE',12805,8003,5000,475,26283],
+[36,'LBM BIOESTEREL','Etablissements de santé','Jean-Marc DUBERTRAND',86655327,588,'MANDELIEU LA NAPOULE',12478,7799,5000,6935,32212],
+[37,'SAP LABS France','Technologies Information - Communication','Hanno KLAUSMEIER',80840475,387,'MOUGINS',7761,7276,5000,4560,24596],
+[38,'WELLJOB (GROUPE)','Services - Intérim','Laurence DEROEUX Stéphane DEROEUX',80213000,177,'BIOT',9626,7219,5000,2090,23935],
+[39,'OUEST HARMONIE (1)','Commerce de détail - Equipements divers','Stéphane PELLEGRIN',79910499,495,'CAGNES SUR MER',11507,7192,5000,5795,29494],
+[40,'LABORATOIRES GENEVRIER','Chimie de synthèse et naturelle','Arturo LICENZIATI',76926583,153,'ANTIBES',16616,6923,5000,1805,30345],
+[41,'EXPRESSIONS PARFUMEES','Chimie de Synthèse et Naturelle','Christophe MARIN',76842200,232,'GRASSE',16598,6916,5000,2755,31269],
+[42,'HILL\'S PET NUTRITION','Commerce de gros alimentaire','Jean-Michel LAFFARGUE',75112945,81,'VALBONNE',10816,6760,5000,950,23526],
+[43,'COSTAMAGNA DISTRIBUTION','Commerce de gros - Matériaux construction','Anne COSTAMAGNA',75111000,265,'CAGNES SUR MER',10816,6760,5000,3135,25711],
+[44,'HOTEL MAJESTIC BARRIERE','Hôtellerie','Pierre-Louis RENOU',74600571,380,'CANNES',8952,6714,5000,4465,25131],
+[45,'TORBEL (GROUPE)','Industrie - Serrures, ferrures','Laurent TORDO',73141000,609,'TOURRETTE LEVENS',15798,6583,5000,7220,34601],
+[46,'RANA FRANCE','Commerce de gros alimentaire','Philippe ROULLET',72504869,45,'NICE',10441,6525,5000,475,22441],
+[47,'PANINI FRANCE','Communication - Médias - Culture','Alain GUERRINI',69948000,35,'NICE',6715,6295,5000,380,18390],
+[48,'BAYERN AVENUE','Automobile - Motocycles','Francis PAUTRIC',68751417,58,'MOUGINS',9900,6188,5000,665,21753],
+[49,'VISHAY SA','Industrie - Matériels électriques','Dominique LAPORTE',67750000,387,'NICE',14634,6098,5000,4560,30292],
+[50,'STE DE DISTRIBUTION DU CAREI DISCAR','Grande distribution','Axel BAUD',66650000,163,'MENTON',9598,5998,5000,1900,22496],
+[51,'LUNADIS - E. LECLERC','Grande distribution','Francis MASTIO',66422000,152,'VALLAURIS',9565,5978,5000,1805,22348],
+[52,'FRAGONARD','Chimie de Synthèse et Naturelle','Agnès COSTA',65926000,39,'GRASSE',14240,5933,5000,380,25553],
+[53,'TOURNAIRE','Industrie - Emballages métalliques','Luc TOURNAIRE',65411504,288,'GRASSE',14129,5887,5000,3420,28436],
+[54,'ARM FRANCE','Technologies Information - Communication','Christophe FREY',65109818,275,'BIOT',6251,5860,5000,3230,20340],
+[55,'THALES ALENIA SPACE','Industrie - Spatial','Hervé DERREY',64572000,2000,'CANNES',13948,5811,5000,23750,48509],
+[56,'NICE PREMIUM MOTORS','Automobile - Motocycles','François RAGUIN',62877908,64,'NICE',9054,5659,5000,760,20473],
+[57,'HORUS PHARMA','Médical','Martine CLARET',62164000,122,'ST LAURENT DU VAR',8952,5595,5000,1425,20971],
+[58,'MMV GESTION *','Hôtellerie','Jean-Marc FILIPPINI',61364000,422,'ST LAURENT DU VAR',7364,5523,5000,4940,22826],
+[59,'C P C P TELECOM *','Btp - Electricité','Franck D\'ALOIA',60454000,347,'VALBONNE',13058,5441,5000,4085,27584],
+[60,'CAVALLARI (HOLDING GROUPE CAVALLARI)','Automobile - Motocycles (Accessoires)','Gabriel CAVALLARI',59775614,75,'MOUGINS',8608,5380,5000,855,19842],
+[61,'ARGEVILLE','Chimie de Synthèse et Naturelle','Xavier ARDIZIO',59681000,234,'MOUGINS',12891,5371,5000,2755,26017],
+[62,'HOTEL DU CAP EDEN ROC','Hôtellerie','Philippe PERD',58862829,232,'ANTIBES',7064,5298,5000,2755,20116],
+[63,'NEOLIANE SANTE *','Activités financières et d\'assurances','Pierre-Alain MICHE DE MALLERAY',58744000,27,'NICE',3525,5287,5000,285,14097],
+[64,'BTF CONSULTING','Commerce de gros - Combustibles','Laurent BOURRELLY',58010759,3,'CIPIERES',8354,5221,5000,95,18670],
+[65,'FIRMENICH GRASSE','Chimie de Synthèse et Naturelle','Olivier PICARD',57838000,117,'GRASSE',12493,5205,5000,1330,24028],
+[66,'COOPER VISION','Commerce de gros - Médical','Mark HARTY',56296805,75,'VALBONNE',8107,5067,5000,855,19028],
+[67,'SNADEC (GROUPE)','Environnement','Yves BENITA',55076764,348,'CAGNES SUR MER',7931,4957,5000,4085,21973],
+[68,'INTERSTEEL','Services - Soutien aux entreprises','Cyril BAILLIE',53943787,3,'LE CANNET',6473,4855,5000,95,16423],
+[69,'CLINIQUE ST GEORGE *','Etablissements de santé','Jean-Louis OGER',50819000,507,'NICE',7318,4574,5000,5985,22877],
+[70,'GOLDWAY *','Commerce de gros - Informatique','Stéphane CENERI',50195213,7,'CANNES',7228,4518,5000,95,16841],
+[71,'EMERA EXPLOITATIONS','Etablissements de santé','Claude CHETON',49372000,674,'GRASSE',7110,4443,2400,7980,21933],
+[72,'MONACO MARINE FRANCE','Nautisme - Réparation, maintenance','Chantal LEMETEYER',49036000,148,'BEAULIEU SUR MER',7061,4413,2400,1710,15584],
+[73,'RAGNI','Industrie - Electricité','Marcel RAGNI',48614000,65,'LA GAUDE',10501,4375,2400,760,18036],
+[74,'HARMONY AIR CONDITIONING','Commerce de gros - Plomberie','Christian TRECCO',48560250,51,'MOUANS SARTOUX',6993,4370,2400,570,14333],
+[75,'OLYMPIQUE GYMNASTE CLUB DE NICE','Tourisme - Loisirs','Julien FOURNIER',47807000,145,'NICE',5737,4303,2400,1710,14149],
+[76,'HOTEL CARLTON','Hôtellerie','Natalie DEMOL',46601400,315,'CANNES',5592,4194,2400,3705,15891],
+[77,'SANTE AZUR PRESTATIONS','Services','Estelle ROUCHERAY',45573049,8,'NICE',5469,4102,2400,95,12065],
+[78,'SEMEC *','Tourisme - Loisirs','Jean-Michel ARNAUD',45188288,245,'CANNES',5423,4067,2400,2850,14740],
+[79,'AZUR AUTOS','Automobile - Motocycles','Jorg MARIENFELD',44903641,35,'NICE',6466,4041,2400,380,13287],
+[80,'KERRY FLAVOURS FRANCE','Industrie - Alimentaire','Guido FUMAGALLI',44343000,122,'GRASSE',9578,3991,2400,1425,17394],
+[81,'POLYCLINIQUE ST JEAN','Etablissements de santé','Pierre ALEMANNO',44053286,500,'CAGNES SUR MER',6344,3965,2400,5890,18598],
+[82,'GALILEO','Commerce de gros - Divers','Jean-François DURANDO',43967567,32,'VILLENEUVE LOUBET',6331,3957,2400,380,13068],
+[83,'LABORATOIRES INELDEA (GROUPE)','Chimie de Synthèse et Naturelle','Nicolas CAPPELAERE',43330053,161,'CARROS',9359,3900,2400,1900,17559],
+[84,'PASCAL COSTE COIFFURE','Services','Pascal COSTE',41973864,700,'NICE',5037,3778,2400,8265,19480],
+[85,'ENTREPRISE DE TP JEAN SPADA','Btp - Terrassements, VRD','Jean-Marc VAUTRAVERS',40909234,134,'CAGNES SUR MER',8836,3682,2400,1520,16438],
+[86,'GRIESSER FRANCE','Industrie - Produits métalliques','Walter STRASSLE',40818007,170,'CARROS',8817,3674,2400,1995,16885],
+[87,'EURO DIS','Commerce de gros - Combustibles','Daniel MANSANTI',40097516,12,'THEOULE SUR MER',5774,3609,2400,95,11878],
+[88,'CAPITAL SAFETY GROUP EMEA','Commerce de gros - Equipements industriels','Stéphanie BARREAU',39725242,47,'CARROS',8581,3575,2400,475,15031],
+[89,'SOMEGEL INTERNATIONAL','Commerce de gros alimentaire','Jacques CIEUX',38730498,5,'MENTON',5577,3486,2400,95,11558],
+[90,'HOPITAL PRIVE ARNAULT TZANCK MOUGINS SOPHIA ANTIPOLIS','Etablissements de santé','Eric LEROY',38591000,450,'MOUGINS',5557,3473,2400,5320,16750],
+[91,'DIFFAZUR','Industrie - Construction piscines','Gérard BENIELLI',38392555,64,'ST LAURENT DU VAR',8293,3455,2400,760,14908],
+[92,'UNION HOTELIERE DU CAP','Hôtellerie','François SIMON',38043650,230,'ST JEAN CAP FERRAT',4565,3424,2400,2660,13049],
+[93,'SAPA','Automobile - Motocycles','Eric SEGOND',37206404,21,'ANTIBES',5358,3349,2400,190,11296],
+[94,'NEURELEC','Médical - Biotechnologies','Soren NIELSEN',36885000,250,'VALLAURIS',3541,3320,2400,2945,12206],
+[95,'SONITHERM','Environnement','Gilles PEYROUTET',36334700,60,'NICE',5232,3270,2400,665,11567],
+[96,'KERROC - LECLERC','Grande distribution','Gilles PERDEK',36266996,135,'NICE',5222,3264,2400,1520,12406],
+[97,'NOVELLIPSE - TOYOTA','Automobile - Motocycles','Sébastien CARQUAUD',36125000,38,'NICE',5202,3251,2400,380,11233],
+[98,'LABAZUR NICE','Etablissements de santé','Philippe SEYRAL',36062000,264,'NICE',5193,3246,2400,3135,13974],
+[99,'TRYO - INTERMARCHE','Grande distribution','Jean-Pierre ABRIL',35265157,112,'ST LAURENT DU VAR',5078,3174,2400,1330,11982],
+[100,'MONTBELLE INTERNATIONAL','Commerce de gros - Divers','Vicente MUNOZ COLAS',35171803,4,'CANNES',5065,3165,2400,95,10725],
+[101,'MGB','Btp - Maçonnerie Gros oeuvre','Filipe Manuel MELEIRO',35036054,46,'NICE',7568,3153,2400,475,13596],
+[102,'ASTIER DEMAREST','Commerce de gros - Aromatique','François DESTOUMIEUX',34950000,19,'GRASSE',5033,3145,2400,190,10768],
+[103,'BESTWAY FRANCE','Commerce de gros - Produits de loisirs','Libero SELLITRI',34581000,10,'VALBONNE',4980,3112,2400,95,10587],
+[104,'SOCIETE D\'EXPLOITATION DE CARRIERES','Industrie - Extraction','Philippe NYKOLYSZYN',34515389,71,'LE BAR SUR LOUP',7455,3106,2400,760,13722],
+[105,'LOGIS FAMILIAL','Immobilier','Pascal FRIQUET',34286216,40,'NICE',2057,3086,2400,475,8018],
+[106,'DA MOTA CONSTRUCTIONS','Btp - Maçonnerie Gros oeuvre','Carlos DA MOTA',34191000,43,'ST LAURENT DU VAR',7385,3077,2400,475,13337],
+[108,'GIRARDIN','Commerce de gros - Combustibles','Marc GIRARDIN',33617886,25,'GRASSE',4841,3026,2400,285,10552],
+[109,'BERTRAND VIGOUROUX','Commerce de détail - Quincaillerie','François BERTRAND',33596248,120,'GRASSE',4838,3024,2400,1425,11687],
+[110,'JEAN NIEL','Chimie de Synthèse et Naturelle','Georges DE BOUTINY',32380000,126,'GRASSE',6994,2914,2400,1425,13733],
+[111,'M P E','Commerce de gros - Produits de beauté','Rémy SCARPA',32369000,46,'GRASSE',4661,2913,2400,475,10449],
+[112,'AVANTIS ENGINEERING (GROUPE) *','Architecture - Ingénierie - R&D','Christophe OLIVARI',32338227,340,'GRASSE',6985,2910,2400,3990,16285],
+[113,'NATUR DIS','Commerce de gros alimentaire','Jean FEDERZONI',31762900,49,'GRASSE',4574,2859,2400,570,10403],
+[114,'BLH','Commerce de gros - Parfumerie','Nicolas BECOT',31600000,44,'ST VALLIER DE THIEY',4550,2844,2400,475,10269],
+[115,'CANTA - INTERMARCHE','Grande distribution','Michaël SOUSSAN-DALMASSO',31546000,49,'CANTARON',4543,2839,2400,570,10352],
+[116,'In\'Li PACA','Immobilier','Lionel PICOLET',31488000,14,'NICE',1889,2834,2400,95,7218],
+[117,'NEW STEFAL HOLDING','Activités financières et d\'assurances','Stéphane ALECH',31212092,56,'MOUGINS',1873,2809,2400,665,7747],
+[118,'COSMOSPACE','Services','Pascal MARI (Pdt) Alain FINZI (Dg)',31197000,171,'VALBONNE',3744,2808,2400,1995,10946],
+[119,'MOZART AUTOS','Automobile - Motocycles','Elisabeth SANCHEZ',30911903,59,'LE CANNET',4451,2782,2400,665,10298],
+[120,'ASHLAND SPECIALITIES FRANCE','Commerce de gros - Médical','Kevin HIGGINS',30653745,168,'BIOT',4414,2759,2400,1995,11568],
+[121,'ELAIAPHARM','Industrie - Produits pharmaceutiques','Lars BANG',30480266,190,'VALBONNE SOPHIA ANTIPOLIS',6584,2743,2400,2185,13912],
+[122,'PARAGON ID','Technologies Information - Communication','John ROGERS',30382000,58,'MOUGINS',2917,2734,2400,665,8716],
+[123,'PARALLEL DESIGN','Industrie - Médical','Christian MARLIAC',29077000,47,'VALBONNE',6281,2617,2400,475,11773],
+[124,'BRASSERIE MAURO','Commerce de gros alimentaire','Nathalie BALLESTER',28949335,70,'ANTIBES',4169,2605,2400,760,9934],
+[125,'P.V.G. MEDIAS (GROUPE)','Communication - Médias - Culture','Patrice VINTEZOUT',28944232,279,'ST LAURENT DU VAR',2779,2605,2400,3230,11014],
+[126,'CEGEMA','Activités financières et d\'assurances','Henri LAURENT',28894243,96,'VILLENEUVE LOUBET',1734,2600,2400,1140,7874],
+[127,'EUROPE AUTO','Automobile - Motocycles','Philippe JEHLEN',28870000,39,'LE CANNET',4157,2598,2400,380,9536],
+[128,'BRUNI GLASS FRANCE','Commerce de gros - Biens domestiques','Eric CITONE',28764000,48,'CONTES',4142,2589,2400,570,9701],
+[129,'HABITAT 06','Immobilier','Laurent CHADAJ',28668806,29,'NICE',1720,2580,2400,285,6985],
+[130,'C3B - SUPER U','Grande distribution','Clément BOURASSIN',28402000,98,'BEAULIEU SUR MER',4090,2556,2400,1140,10186],
+[131,'GUIMANDA - INTERMARCHE','Grande distribution','Stéphane DALMASSO',27877151,46,'GATTIERES',4014,2509,2400,475,9398],
+[132,'FELIX POTIN COTE D\'AZUR','Commerce de gros alimentaire','Frédéric CHAMBON',27716674,51,'GRASSE',3991,2495,2400,570,9456],
+[133,'COTE D\'AZUR ROUTAGE *','Services aux entreprises','Mauriz GONZALES',27600000,70,'CARROS',3312,2484,2400,760,8956],
+[134,'PAPETERIES DU DAUPHINE (GROUPE)','Commerce de gros - Papier','Benjamin JOUFFROY',26327532,27,'ST LAURENT DU VAR',3791,2369,2400,285,8846],
+[135,'AVIAPARTNER NICE','Transports','Richard PRINCE',25898000,428,'NICE',3108,2331,2400,5035,12874],
+[136,'CENTRE FORMATION ET COMPETENCES','Services - Formation','Véronique MORT',25828887,33,'BIOT',3099,2325,2400,380,8204],
+[137,'CODIX COMPAGNIE DE DISTRIBUTION INFORMATIQUE EXPERT','Technologies Information - Communication','Paul CASTELLI',25441600,25,'VALBONNE',2442,2290,2400,285,7417],
+[138,'EUROP\'TP','Btp - Terrassement','Frédéric CATENACCI',25374303,60,'COLOMARS',5481,2284,2400,665,10830],
+[139,'AG INVEST','Immobilier','Axel GRAVEROL',25306893,1,'NICE',1518,2278,2400,95,6291],
+[140,'GROUPE ALBAX','Automobile - Réparations','Max ALUNNI',25302204,250,'CAGNES SUR MER',3644,2277,2400,2945,11266],
+[141,'MERIDIONALE DE BATIMENTS ET TP','Btp - Maçonnerie','Cédric IMPERATO',25001000,29,'MENTON',5400,2250,2400,285,10335],
+[142,'VEDIS - SUPER U','Grande distribution','Claude VERAN',24895399,63,'PEGOMAS',3585,2241,2400,665,8891],
+[143,'SYNERGIE CAD','Industrie - Electronique','Alain LIBRATI',24823534,162,'CARROS',5362,2234,2400,1900,11896],
+[144,'ETS JEAN GRANIOU','Industrie - Electricité','Rémi BEGARIE',24645640,146,'ST LAURENT DU VAR',5323,2218,2400,1710,11652],
+[145,'AQUALUNG','Services','Hubert DOMMARTIN',24622502,150,'CARROS',2955,2216,2400,1710,9281],
+[146,'SOKAMI - INTERMARCHE *','Grande distribution','Jérôme POURCHAIRE',24341006,52,'PEYMEINADE',3505,2191,2400,570,8666],
+[147,'MATHEZ TRANSPORTS INTERNATIONAUX','Transports','Pierre MATHEZ',24019651,95,'NICE',2882,2162,2400,1045,8489],
+[148,'SPADA CONSTRUCTION','Btp - Construction','Pierre NOIRAY',23962027,66,'NICE',5176,2157,2400,760,10492],
+[149,'AROMATECH','Chimie de Synthèse et Naturelle','Benoît MARTEL',23835000,54,'ST CEZAIRE SUR SIAGNE',5148,2145,2400,570,10264],
+[150,'CASINO DE MANDELIEU','Casinos','Florence LOUVET',23754051,204,'MANDELIEU LA NAPOULE',3421,2138,2400,2375,10333],
+[151,'NOEVA (GROUPE) *','Commerce de gros - Informatique','Philippe CHARMASSON',23600000,102,'VALBONNE',3398,2124,2400,1140,9062],
+[152,'PAYAN BERTRAND','Chimie de synthèse et naturelle','Vincent PROAL',23557699,105,'GRASSE',5088,2120,2400,1235,10844],
+[153,'BARBERO TRANSPORTS','Transports','Patrick BARBERO',23550894,170,'ST LAURENT DU VAR',2826,2120,2400,1995,9341],
+[154,'BOTANICA JARDINS SERVICES','Services - Aménagement paysager','Jean-Daniel HERNANDEZ',23413801,151,'VILLENEUVE LOUBET',2810,2107,2400,1710,9027],
+[155,'PARFEX *','Chimie de synthèse et naturelle','Joël SABAS',22953000,72,'GRASSE',4958,2066,2400,855,10279],
+[156,'STEF TRANSPORT COTE D\'AZUR','Transports','Nicolas HERY',22859497,103,'CARROS',2743,2057,2400,1140,8340],
+[157,'BEST INTERIM','Services - Intérim','Samuel TUAL',22723159,442,'NICE',2727,2045,2400,5225,12397],
+[158,'SOCIETE DE MATERIEL INDUSTRIEL (SOMI)','Automobile - Motocycles','Philippe IPPOLITO',22351854,96,'VILLENEUVE LOUBET',3219,2012,2400,1140,8770],
+[159,'HOTEL RADISSON','Hôtellerie','Sven FONDELL',22313726,111,'NICE',2678,2008,2400,1235,8321],
+[160,'NH HOTELES FRANCE *','Hôtellerie','Hugues ROVIRA',22297000,46,'NICE',2676,2007,2400,475,7557],
+[161,'BALICCO','Commerce de gros alimentaire','Dominique BALICCO',22296532,6,'PEGOMAS',3211,2007,2400,95,7712],
+[162,'IMAC 2','Automobile - Motocycles','Michel DE LAVIGNE STE SUZANNE',22109496,24,'LE CANNET',3184,1990,2400,285,7859],
+[163,'LIZEE','Btp - Maçonnerie Gros oeuvre','Marc LIZEE',22076071,42,'ST LAURENT DU VAR',4768,1987,2400,475,9630],
+[164,'HOTEL LE NEGRESCO','Hôtellerie','Lionel SERVANT',21994000,172,'NICE',2639,1979,2400,1995,9014],
+[165,'ISNARD (GROUPE)','Commerce de gros - Produits chimiques','Claude ISNARD',21833270,9,'GRASSE',3144,1965,2400,95,7604],
+[166,'SEQUOIASOFT (GROUPE)','Technologies Information - Communication','Patrice GUYOT',21493000,242,'VALBONNE',2063,1934,2400,2850,9248],
+[167,'FRANCAISE D\'AROMATIQUES R. ROMANI','Chimie de synthèse et naturelle','Viviane CARUSO',21429645,76,'ST CEZAIRE SUR SIAGNE',4629,1929,2400,855,9812],
+[168,'JUDY - CARREFOUR MARKET','Grande distribution','Philippe BOUCHARD',21316199,56,'VALBONNE',3070,1918,2400,665,8053],
+[169,'ST ANDRE','Commerce de gros alimentaire','Laurence DEL VENTISSETTE',21290502,35,'ST JEANNET',3066,1916,2400,380,7762],
+[170,'CLAIR AZUR','Commerce de gros - Biens domestiques','Stéphane BARRALIS',20795114,82,'ANTIBES',2994,1872,2400,950,8216],
+[171,'MARINELAND','Tourisme - Loisirs','Jesus FERNANDEZ MORAN',20468000,250,'ANTIBES',2456,1842,2400,2945,9643],
+[172,'TROPICA BOIS','Commerce de gros - Bois','Jean BILLAUD',20367756,5,'NICE',2933,1833,2400,95,7261],
+[173,'PINROQUE - INTERMARCHE','Grande distribution','Vincent DARRIEUSSECQ',20339627,38,'ROQUEFORT LES PINS',2929,1831,2400,380,7539],
+[174,'ALBERT VIEILLE','Chimie de Synthèse et Naturelle','Arnaud BRONDEL',20141845,39,'VALLAURIS',4351,1813,2400,380,8943],
+[175,'SOBRAGEL','Commerce de gros alimentaire','Eric DUMONT',20137954,61,'CARROS LE BROC',2900,1812,2400,665,7777],
+[176,'BOSBOEUF MICHEL MATERIEL TP','Btp - Extraction, construction','Michel BOSBOEUF',19700000,34,'CARROS',4255,1773,1400,380,7808],
+[177,'CHULLANKA','Commerce de détail - Sport','Christophe ABOULIN',19609000,89,'ANTIBES',2824,1765,1400,1045,7034],
+[178,'FITLANE','Services - Sport','Philippe HERBETTE',19547000,164,'CANNES LA BOCCA',2346,1759,1400,1900,7405],
+[179,'VAUBAN 21','Transports','Jean-Pierre SAVARINO',19505550,64,'ANTIBES',2341,1755,1400,760,6256],
+[180,'VCF MANAGEMENT DD CA','Btp - Construction','Laurent NAUCHE',19473465,88,'NICE',4206,1753,1400,1045,8404],
+[181,'BARRAL SA','Commerce de gros alimentaire','Anne-Lise BARRAL',19470844,34,'CARROS',2804,1752,1400,380,6336],
+[182,'STAR AUTO','Automobile - Motocycles','Albert HANOUNA',19463133,32,'LE CANNET',2803,1752,1400,380,6334],
+[183,'CLINIQUE INTERNATIONALE DE CANNES','Etablissements de santé','Yann COLEOU',19298000,164,'CANNES',2779,1737,1400,1900,7816],
+[184,'BIOCYTE','Commerce de gros alimentaire','Philippe BRUNEAU',19163000,38,'MOUGINS',2759,1725,1400,380,6264],
+[185,'BETON CONTROLE COTE D\'AZUR','Btp - Béton','Louis MERCERON VICAT',19138000,15,'NICE',4134,1722,1400,95,7351],
+[186,'VALOMED','Environnement','Alexander MALLINSON',19041289,26,'ANTIBES',2742,1714,1400,285,6141],
+[188,'BIOLOGISTES ASSOCIES','Médical','Didier BENCHETRIT',19013529,134,'NICE',2738,1711,1400,1520,7369],
+[189,'DIFFUSIONS AROMATIQUES','Chimie de Synthèse et Naturelle','Daniel DIAZ-VALERA',18926574,28,'ST CEZAIRE SUR SIAGNE',4088,1703,1400,285,7477],
+[190,'EURO CASH CONFISEUR','Commerce de gros alimentaire','Patrick et Valérie BAUMASSY',18842103,45,'MOUANS SARTOUX',2713,1696,1400,475,6284],
+[191,'SOPHIA ENGINEERING','Architecture - Ingénierie - R&D','Vincent DAVID',18836169,252,'VALBONNE',4069,1695,1400,2945,10109],
+[192,'JEANNE ARTHES','Industrie - Parfums, savons','Thibaud PERRIN',18414073,138,'GRASSE',3977,1657,1400,1615,8650],
+[193,'HOTEL MERIDIEN','Hôtellerie','Gaël LE LAY',18407000,207,'NICE',2209,1657,1400,2375,7640],
+[194,'VILDEL - INTERMARCHE VALLAURIS','Grande distribution','Thomas GHINSBERG Coralie VINCENT',18313052,45,'VALLAURIS',2637,1648,1400,475,6160],
+[195,'TRANSCAN (GROUPE)','Transports','Franck CANNATA',18202759,151,'LE BROC',2184,1638,1400,1710,6933],
+[196,'MAURO ET ASSOCIES','Btp - Maçonnerie Gros oeuvre','Philippe MURAT',18190863,34,'GRASSE',3929,1637,1400,380,7346],
+[197,'EXPRESSIONS AROMATIQUES','Chimie de Synthèse et Naturelle','Eric GIRONE',18160918,82,'MOUANS SARTOUX',3923,1634,1400,950,7907],
+[198,'LUDI SFM','Commerce de gros - Electronique','Annie VAN DRIESSCHE',18116000,24,'NICE',2609,1630,1400,285,5924],
+[199,'PRESTIGE AUTO NISSAN NICE','Automobile - Motocycles','Yves DELIEUVIN',18102681,18,'NICE',2607,1629,1400,190,5826],
+[200,'IPRA FRANCE','Chimie de synthèse et naturelle','Thierry DEREGNAUCOURT',17966695,80,'MOUANS SARTOUX',3881,1617,1400,950,7848],
+[201,'TOYOTA EUROPE DESIGN DEVELOPMENT','Services','Ian CARTABIANO',17767402,47,'BIOT',2132,1599,1400,475,5606],
+[202,'CASINO MUNICIPAL DE CANNES','Casinos','Dominique DESSEIGNE',17741000,145,'CANNES',2555,1597,1400,1710,7261],
+[203,'VILOU - INTERMARCHE','Grande distribution','Karine JACQUIN',17714669,41,'VILLENEUVE LOUBET',2551,1594,1400,475,6020],
+[204,'AUTOMOBILES COTE D\'AZUR','Automobile - Motocycles','Bertrand AUBERY',17608854,15,'LE CANNET',2536,1585,1400,95,5615],
+[205,'ETABLISSEMENTS PASTOR','Commerce de gros - Plomberie chauffage','Jean PASTOR',17453564,44,'MOUGINS',2513,1571,1400,475,5959],
+[206,'PROVENCALE DE MATERIAUX','Btp - Matériaux de construction','Marc AVENA',17225908,40,'MOUGINS',3721,1550,1400,475,7146],
+[207,'AVISTO TELECOM','Technologies Information - Communication','Radomir JOVANOVIC',17200000,190,'VALLAURIS',1651,1548,1400,2185,6784],
+[208,'AFBAT','Industrie - Métal','Jerome MILLIET',17081625,56,'TOURRETTE LEVENS',3690,1537,1400,665,7292],
+[209,'COVERPLA','Commerce de gros - Emballages','Bruno DIEPOIS',16857239,45,'NICE',2427,1517,1400,475,5820],
+[210,'LES BETONS NICOIS','Btp - Béton','Daniel AUDEMARD',16780514,31,'CARROS',3625,1510,1400,285,6820],
+[211,'JOSE CAUVIN','Automobile - Motocycles','Alain CAUVIN',16676721,40,'GRASSE',2401,1501,1400,475,5777],
+[212,'HOTEL GRAY D ALBION','Hôtellerie','Charles RICHEZ',16542000,94,'CANNES',1985,1489,1400,1045,5919],
+[213,'LA MESTA CHIMIE FINE','Chimie de Synthèse et Naturelle','Emmanuel ALVES',16522035,78,'GILETTE',3569,1487,1400,855,7311],
+[214,'FACEO FM SUD EST','Architecture - Ingénierie - R&D','Nicolas VEYRIER',16466774,85,'VILLENEUVE LOUBET',3557,1482,1400,950,7389],
+[215,'Ste D\'EXPLOITATION NVELLE DU SOLEIL D\'OR *','Hôtellerie','Lionel SERVANT',16223075,95,'CANNES',1947,1460,1400,1045,5852],
+[216,'CASH ALIMENTAIRE DU SUD-EST','Commerce de gros alimentaire','Barbara GALLICE',16163911,48,'NICE',2328,1455,1400,570,5752],
+[217,'ANTOINE QUINTANE','Commerce de gros Matériaux de construction','Maryse QUINTANE',16102044,20,'GRASSE',2319,1449,1400,190,5358],
+[218,'LOTHANA - INTERMARCHE','Grande distribution','Jean GUIHAL',16042365,38,'NICE',2310,1444,1400,380,5534],
+[219,'SOMEDIS - INTERMARCHE','Grande distribution','Pascal BAUD',16008500,33,'MENTON',2305,1441,1400,380,5526],
+[220,'RESISTEX EXPLOITATION','Industrie - Matériel éclairage','Bernard ALFANDARI',15951000,48,'ST ANDRE DE LA ROCHE',3445,1436,1400,570,6851],
+[221,'ANTIBES BOAT ET YACHT SERVICES','Nautisme','Victor SOBRAL',15863071,17,'ANTIBES',2284,1428,1400,190,5302],
+[222,'INTERIMA (GROUPE)','Services - Intérim','Marc RAIOLA',15821180,25,'NICE',1899,1424,1400,285,5007],
+[223,'UNIC','Industrie - Machines pour l\'industrie agro-alimentaire','Philippe ZAVATTIERO',15688000,95,'CARROS',3389,1412,1400,1045,7246],
+[224,'MAISON BONIFASSI','Commerce de gros alimentaire','Louis et Baptiste BONIFASSI',15573667,37,'LE BROC',2243,1402,1400,380,5424],
+[225,'ARFITEC (GROUPE)','Industrie - Frigorifique','Michel GSCHWIND',15500000,122,'GRASSE',3348,1395,1400,1425,7568],
+[226,'Sté NICOISE D\'EXPLOITATIONS BALNEAIRES','Casinos','Olivier PONTHIEU',15321000,158,'NICE',2206,1379,1400,1805,6790],
+[227,'DAMIANI FRERES','Btp - Génie civil','Laurent MANZON',15214000,49,'CARROS',3286,1369,1400,570,6625],
+[228,'PROKODIS','Industrie - Fabrication matériel levage et manutention','Guillaume FOURNIER',15168000,67,'CANTARON',3276,1365,1400,760,6801],
+[229,'STELLA TELECOM','Technologies Information - Communication','Laurent BERNAUER',15167688,44,'VALBONNE',1456,1365,1400,475,4696],
+[230,'TRANSFERT ET CONDITIONNEMENT DE L\'AIR','Commerce de gros - Equipements divers','Jacques GUFFANTI',15141058,46,'VILLENEUVE LOUBET',2180,1363,1400,475,5418],
+[231,'BUCHET SAS','Btp - Electricité','Arnaud TIRMARCHE',15098000,45,'NICE',3261,1359,1400,475,6495],
+[232,'D\'ORIANO','Commerce de gros alimentaire','Jean-François GHILIERMO',15092687,18,'NICE',2173,1358,1400,190,5122],
+[233,'INTEGRA NEUROSCIENCES IMPLANTS','Industrie - Médical','Jeffrey MOSEBROOK',15080562,103,'BIOT',3257,1357,1400,1140,7155],
+[234,'BOCAZUR - INTERMARCHE','Grande distribution','Laurent HIEMISCH',15007012,49,'CANNES LA BOCCA',2161,1351,1400,570,5482],
+[235,'CREATIONS ET PARFUMS','Chimie de Synthèse et Naturelle','Christian DUSSOULLIER',14917873,31,'ST CEZAIRE SUR SIAGNE',3222,1343,1400,285,6250],
+[236,'FLEXFUEL ENERGY DEVELOPMENT','Automobile - Motocycles Equipementier automobile','Sébastien LE POLLES',14915071,47,'VALBONNE SOPHIA ANTIPOLIS',2148,1342,1400,475,5365],
+[237,'STE NVELLE DE DISTRIBUTION ALIMENTAIRE','Commerce de gros alimentaire','Yoackim BALICCO',14884582,27,'PEGOMAS',2143,1340,1400,285,5168],
+[238,'MM - BASIKA','Commerce de détail - Ameublement','Christine et Maurice DONATI',14842534,41,'VILLENEUVE LOUBET',2137,1336,1400,475,5348],
+[239,'SAPHELEC','Technologies Information - Communication','Hervé MANGOT',14832778,83,'BIOT',1424,1335,1400,950,5109],
+[240,'TELEMAQUE','Technologies Information - Communication','Hervé PARSONS Alain FINZI',14769000,42,'VALBONNE',1418,1329,1400,475,4622],
+[241,'TAMA','Btp - Travaux publics','Philippe RENAUDI',14620759,43,'CAGNES SUR MER',3158,1316,1400,475,6349],
+[242,'STUDIEL GROUP *','Architecture - Ingénierie - R&D','Jean-Pierre SAVARINO',14600000,185,'VILLENEUVE LOUBET',3154,1314,1400,2185,8053],
+[243,'NARDELLI TP','Btp - Génie civil','Julien LOUP',14595684,63,'DRAP',3153,1314,1400,665,6531],
+[244,'POLYCLINIQUE SANTA MARIA *','Etablissements de santé','Jean-Louis OGER',14524903,197,'NICE',2092,1307,1400,2280,7079],
+[245,'HANOVER *','Commerce de gros - Electronique','David WILLIAMS',14447878,42,'ST LAURENT DU VAR',2080,1300,1400,475,5256],
+[246,'ZAMORA TRANSPORTS','Transports','Thierry VERGEYLEN',14413000,118,'LE CANNET',1730,1297,1400,1330,5757],
+[247,'ALMA FOOD','Commerce de gros alimentaire','Sophie FOSSET',14393771,6,'VALLAURIS',2073,1295,1400,95,4863],
+[248,' MUL NATURALS','Commerce de gros alimentaire','Cécile MUL',14302039,7,'LE BAR SUR LOUP',2059,1287,1400,95,4842],
+[249,'MICHAEL ZINGRAF REAL ESTATE','Immobilier','Heinz Michaël ZINGRAF',14260000,29,'CANNES',856,1283,1400,285,3824],
+[250,'CENTRE AZUREEN DE CANCEROLOGIE *','Etablissements de santé','Antoine BRACCINI',14222000,41,'MOUGINS',2048,1280,1400,475,5203],
+[251,'JOB INTERIM (GROUPE)','Services - Intérim','Laurent ROSSO',14144520,15,'NICE',1697,1273,1400,95,4465],
+[252,'BUREAU CENTRAL DE SECURITE FRANCE','Services','Jean-Luc MUNIER',14046339,145,'ANTIBES',1686,1264,1400,1710,6060],
+[253,'RIVIERA PLAISANCE','Nautisme','Denis INFANTE',14041447,9,'VILLENEUVE LOUBET',2022,1264,1400,95,4781],
+[254,'ROYAL RIVIERA HOTEL','Hôtellerie','Kingsley SEEVARATNAM',14025000,99,'ST JEAN CAP FERRAT',1683,1262,1400,1140,5485],
+[255,'WALL STREET SYSTEMS','Technologies Information - Communication','Colm CASEY',14021863,84,'VALBONNE',1346,1262,1400,950,4958],
+[256,'PHOCEENS VOYAGES','Tourisme - Loisirs','Frédéric MEYNARD',14014151,30,'NICE',1682,1261,1400,285,4628],
+[257,'FLORESSENCE *','Chimie de synthèse et naturelle','Carole ABDELLI',13983000,47,'ST CEZAIRE SUR SIAGNE',3020,1258,1400,475,6154],
+[258,'SICAR - HERMES','Commerce de détail - Habillement','Christiane SAUVAN',13941263,16,'NICE',2008,1255,1400,190,4852],
+[259,'RAPIDES COTE D\'AZUR','Transports','Sylvain JOANNON',13886939,205,'NICE',1666,1250,1400,2375,6691],
+[260,'PARCS ET SPORTS SUD','Services - Aménagements paysagers','Jean-Marc BRIDET',13671206,30,'NICE',1641,1230,1400,285,4556],
+[261,'RICA LEVY INTERNATIONAL','Commerce de gros - Habillement','David VIALLARON',13670000,19,'CARROS',1968,1230,1400,190,4789],
+[262,'LENTA FRANCE','Btp - Construction','Claudio LENTA',13654488,34,'ST JEANNET',2949,1229,1400,380,5958],
+[263,'FONCIERE GSP','Immobilier','Fabrice JOURNEL',13553555,0,'ANTIBES',813,1220,1400,190,3623],
+[264,'EUROP\'ELEC','Btp - Electricité','Claude CORDA Patrice GULLINO',13445208,78,'CARROS',2904,1210,1400,855,6369],
+[265,' ARWE SERVICE FRANCE *','Services - Locations de voitures et utilitaires','René SCHARWIES',13386447,223,'NICE',1606,1205,1400,2565,6776],
+[266,'SAVIMEX','Industrie - Injection Plastique','Laurent COYON',13346432,138,'GRASSE',2883,1201,1400,1615,7099],
+[267,'VILLANI FRANCE','Commerce de gros alimentaire','Daniel DEVAUD',13316201,8,'NICE',1918,1198,1400,95,4611],
+[268,'PISONI PUBLICITE','Communication - Médias - Culture','Vincent PIOT',13166000,17,'MOUANS SARTOUX',1264,1185,1400,190,4039],
+[269,'EURO PLOMBERIE PISCINES','Commerce de gros - Mat. plomberie - Piscine','Gérard INCONSTANTE',13163183,38,'MANDELIEU LA NAPOULE',1895,1185,1400,380,4860],
+[270,'S.C.P.I','Automobile - Motocycles','Pierre MANUEL',13156305,24,'ST LAURENT DU VAR',1895,1184,1400,285,4764],
+[271,'ROCAMAR - INTERMARCHE','Grande distribution','Laurence ROSSI',13058882,38,'ROQUEBRUNE CAP MARTIN',1880,1175,1400,380,4836],
+[272,'SCUBAPRO-UWATEC *','Commerce de gros - Equipements de plongée','Joseph STELLA',13028049,26,'ANTIBES',1876,1173,1400,285,4734],
+[273,'RECORD FRANCE','Automobile - Motocycles','Anne-Marie MEYER-WARNOD',12914923,96,'ANTIBES',1860,1162,1400,1140,5562],
+[274,'ICS *','Technologies Information - Communication','Nicolas HOUE',12905157,40,'MOUANS SARTOUX',1239,1161,1400,475,4275],
+[275,'RIVIERAWAVES','Architecture - Ingénierie - R&D','Ange AZNAR',12826202,46,'BIOT',2770,1154,1400,475,5800],
+[276,'ETABLISSEMENTS GIRARD','Btp - Matériaux construction','Marc AVENA',12825963,26,'ST LAURENT DU VAR',2770,1154,1400,285,5610],
+[277,'BAOLI','Restauration','Pierre-Antoine NAVARRO',12825829,61,'CANNES',1539,1154,1400,665,4758],
+[278,'ISA INTERIM','Services - Intérim','Samuel TUAL',12797087,340,'NICE',1536,1152,1400,3990,8077],
+[279,'D.S NICE - CARREFOUR MARKET *','Grande distribution','Daniel SBERNA',12772496,46,'NICE',1839,1150,1400,475,4864],
+[280,'MENZIES AVIATION','Transports','Juan VIDAL',12700022,150,'NICE',1524,1143,1400,1710,5777],
+[281,'VOLPI BATIMENT','Btp - Maçonnerie Gros oeuvre','Pascal VOLPI',12666005,12,'ST JEAN CAP FERRAT',2736,1140,1400,95,5371],
+[282,'FRAGONARD RIVIERA','Commerce de détail - Parfumerie','Agnès COSTA',12649202,48,'EZE',1821,1138,1400,570,4930],
+[283,'VALGUI - INTERMARCHE','Grande distribution','Benjamin GUILLAUME',12565048,32,'CAGNES SUR MER',1809,1131,1400,380,4720],
+[284,'ACRI ST','Architecture - Ingénierie - R&D','Odile FANTON D\'ANDON',12560700,59,'BIOT',2713,1130,1400,665,5909],
+[285,' SUD EST ASSAINISSEMENT DU VAR','Environnement','Boris DREAN',12539328,114,'NICE',1806,1129,1400,1330,5664],
+[286,'JPM ALIMENTATION - MARCHE U','Grande distribution','Benoit BOURASSIN',12394248,43,'NICE',1785,1115,1400,475,4775],
+[287,'KEOLIS BAIE DES ANGES','Transports','Laurent VERSCHELDE',12332500,119,'NICE',1480,1110,1400,1330,5320],
+[288,'SOFIA COSMETIQUES (GROUPE)','Chimie de Synthèse et Naturelle','Alexandre DINGAS',12300000,68,'CARROS',2657,1107,1400,760,5924],
+[289,' VILLENEUVE LOUBET LES PLANS (SNC)','Immobilier','Thierry LAROUE PONT',12235600,200,'NICE',734,1101,1400,2375,5610],
+[290,'MATECA (GROUPE) *','Commerce de gros alimentaire','Yves FRANCIA',12156891,40,'NICE',1751,1094,1400,475,4720],
+[291,'MISTRAL CAMPING CARS','Automobile - Motocycles','Vincent LAURENCEAU',12128299,15,'MANDELIEU LA NAPOULE',1746,1092,1400,95,4333],
+[292,'GANDOLPHE EMBALLAGE','Commerce de gros - Biens domestiques','Marie-France BERTIN',12121222,19,'MANDELIEU LA NAPOULE',1745,1091,1400,190,4426],
+[293,'CHATEAU DE LA CHEVRE D\'OR','Hôtellerie','Mohamad HARAJCHI',12052176,95,'EZE',1446,1085,1400,1045,4976],
+[294,'MASSA ONLINE','Automobile - Motocycles','Cédric MASSA',12029000,9,'MANDELIEU LA NAPOULE',1732,1083,1400,95,4310],
+[295,'CANONICA NICE','Services aux entreprises','Emmanuelle PUIG',11956354,76,'NICE',1435,1076,1400,855,4766],
+[296,'RENE LAURENT','Chimie de synthèse et naturelle','Richard O\'LEARY',11732925,75,'LE CANNET',2534,1056,1400,855,5845],
+[297,'CAMPENON BERNARD TP COTE D AZUR','Btp - Construction','Laurent NAUCHE',11690284,83,'CARROS',2525,1052,1400,950,5927],
+[298,'INTERCRUISES SHORESIDE & PORT SCES','Transports','Andrea PALOMBA',11688138,22,'NICE',1403,1052,1400,190,4045],
+[299,'PALAIS DES METS SARL','Commerce de gros alimentaire','Sylvia et Dominique HERNANDEZ',11625453,14,'CARROS',1674,1046,1400,95,4215],
+[300,'PRO\'COIFFURE DIFFUSION','Commerce de gros - Parfumerie','Florence ACCOSSATO',11529331,52,'ST ANDRE DE LA ROCHE',1660,1038,1400,570,4668],
+[301,'VIVANDA','Commerce de gros alimentaire','Christophe LEROUX',11525666,35,'MANDELIEU LA NAPOULE',1660,1037,1400,380,4477],
+[302,'BIOCOOP MEDITERRANEE','Commerce de détail alimentaire','Patrick LOUVET Loïc POILLION',11396255,40,'MOUGINS',1641,1026,1400,475,4542],
+[303,'GANI - CARREFOUR MARKET *','Grande distribution','Philippe BOUCHARD',11382354,25,'NICE',1639,1024,1400,285,4348],
+[304,'ENESCO FRANCE','Commerce de gros - Cadeaux, souvenirs','Stéphane PUIG',11322603,43,'VILLENEUVE LOUBET',1630,1019,1400,475,4524],
+[305,'CITY SPORT *','Commerce de détail - Sport','Dominique PREVOST',11263000,95,'NICE',1622,1014,1400,1045,5081],
+[306,'CASINO TERRAZUR','Casinos','Benjamin TRANCHANT',11246000,66,'CAGNES SUR MER',1619,1012,1400,760,4792],
+[307,'CASINO ANTIBES LA SIESTA','Casinos','Florence LOUVET',11236384,99,'ANTIBES',1618,1011,1400,1140,5169],
+[308,' CAGNES BEAL (SNC)','Immobilier','Thierry LAROUE PONT',11208400,220,'NICE',673,1009,1400,2565,5646],
+[309,'MOULAGES ET ARTS PLASTIQUES INDUSTRIELS','Commerce de gros - Equip. industriel','Marc MESGUICH',11096045,32,'LE BROC',2397,999,1400,380,5175],
+[310,'ALFAMED','Industrie - Produits pharmaceutiques','Hubert TRENTESAUX',11068000,3,'CARROS',2391,996,1400,95,4882],
+[311,'EXHIBIT','Communication - Médias - Culture','Julien RIVATON',11061864,51,'CARROS',1062,996,1400,570,4028],
+[312,'OREDUI','Environnement','Thierry ZARKA Laurent ELINEAU',11025000,60,'GRASSE',1588,992,1400,665,4645],
+[313,'NISPOR - INTERMARCHE','Grande distribution','Alain PRAT',10924441,29,'NICE',1573,983,1400,285,4241],
+[314,' PHARMACIE STE AGATHE (SELARL)','Commerce de détail - Médical','Philippe HOFMANN',10918568,30,'NICE',1572,983,1400,285,4240],
+[315,' V MARINE FRANCE *','Commerce de détail - Articles de sport','Massimiliano PAPA',10893300,1,'CANNES',1569,980,1400,95,4044],
+[316,'SNA - PROSPERI','Btp - Génie civil','Daniel AMYOT',10881472,70,'NICE',2350,979,1400,760,5490],
+[317,'ABYLSEN SUD','Architecture - Ingénierie - R&D','Jean-Luc WEBER',10853262,139,'VALBONNE',2344,977,1400,1615,6336],
+[318,' VISUFARMA INTERNATIONAL *','Commerce de gros - Médical','Fabrizio GIOMBINI',10805000,28,'VALBONNE',1556,972,1400,285,4213],
+[319,'ETABLISSEMENT RAYMOND *','Btp - Ascenseurs Fermetures Accessibilité','Sylvie WOHLGEMUTH',10787627,90,'NICE',2330,971,1400,1045,5746],
+[320,'SUD BETON ET LOGISTIQUE','Transports','Bertrand GINO',10760897,49,'LE BAR SUR LOUP',1291,968,1400,570,4230],
+[321,'PAPETERIE PROVENCALE','Commerce de gros - Emballages papier','Laurent RULLIERE',10701350,45,'MOUANS SARTOUX',1541,963,1400,475,4379],
+[322,'FONCIA AD IMMOBILIER *','Immobilier','Nathalie ALBERTINI',10681089,91,'CANNES',641,961,1400,1045,4047],
+[323,'SOCIETE NICOISE D\'ENROBAGE','Industrie - Produits minéraux','Jean-Marc VAUTRAVERS',10658933,4,'NICE',2302,959,1400,95,4757],
+[324,'COTTE MARTINON','Commerce de gros - Equipements divers','Laurence COTTE-MARTINON',10612168,43,'NICE',1528,955,1400,475,4358],
+[325,'BERUTTI & LORENZI','Commerce de gros alimentaire','Cyril LORENZI',10560922,28,'MENTON',1521,950,1400,285,4156],
+[326,'CREATIVE SPIRIT','Technologies Information - Communication','Marc RUIZ',10540283,32,'CANNES',1012,949,1400,380,3740],
+[327,'PHARMACIE PIZZITOLA','Commerce de détail - Médical','Anthony PIZZITOLA',10533901,31,'LE CANNET',1517,948,1400,285,4150],
+[328,'LRT INVEST - DICSIT GROUPE','Commerce de gros - Electronique','Théodore POLIMENI',10528000,23,'MOUANS SARTOUX',1516,948,1400,190,4054],
+[329,'NOBODY','Restauration','Patrick CAUCINO',10521849,92,'CANNES',1263,947,1400,1045,4655],
+[330,'E C H R SAS','Industrie - Fournitures, équipements','Damien HAIRABETIAN',10499436,29,'ST LAURENT DU VAR',2268,945,1400,285,4898],
+[331,'STEM','Transports','Georges REYNAUD',10391752,49,'COLOMARS',1247,935,1400,570,4152],
+[332,' UNIVET','Etablissements de santé - Vétérinaires','Christophe NAVARRO',10377869,61,'MOUGINS',1494,934,1400,665,4493],
+[333,'FRANCIS VIANDE','Commerce de détail - Alimentaire','Francis GASIGLIA',10374246,42,'NICE',1494,934,1400,475,4303],
+[334,' WE+','Technologies Information - Communication','Florent SAINSOT',10339509,112,'NICE',993,931,1400,1330,4653],
+[335,'AGENCEMENT CUISINE 1','Commerce de détail - Ameublement','Sandra CRAVERO',10318657,19,'NICE',1486,929,1400,190,4005],
+[336,'INST. POLYCLINIQUE DE CANNES','Etablissements de santé','Géraldine GENEIX',10257612,144,'CANNES',1477,923,1400,1710,5510],
+[337,'CARLYLE - INTERMARCHE','Grande distribution','Thierry MARECHAL',10248748,44,'CAGNES SUR MER',1476,922,1400,475,4273],
+[338,'OLLIVIER (GROUPE)','Commerce de gros - Informatique','Franck OLLIVIER',10183969,60,'ST LAURENT DU VAR',1466,917,1400,665,4448],
+[339,'ASTOUX ET BRUN','Restauration','Jack BRUN',10133448,49,'CANNES',1216,912,1400,570,4098],
+[340,'VIGNA COTE D\'AZUR (SOCIETE NOUVELLE) *','Btp - Maçonnerie','Thierry MOLITOR',10113563,30,'ANTIBES',2185,910,1400,285,4780],
+[341,'ROSES DE MAI - SUPER U','Grande distribution','Benoït BOURASSIN',10101360,86,'GRASSE',1455,909,1400,950,4714],
+[342,'OFFICE NICOIS DE L\'EMBALLAGE','Commerce de gros - Emballages','Denis ROLLIN',10078563,18,'ST LAURENT DU VAR',1451,907,1400,190,3948],
+[343,'STE D\'EXPL. TOURISTIQUE DE MENTON','Casinos','Geoffrey D\'HIER',10078122,92,'MENTON',1451,907,1400,1045,4803],
+[344,'DELTAZUR EQUIPEMENTS *','Commerce de gros - Machines extraction, construction','Jacques SANTINO',10070469,30,'ANTIBES',2175,906,1400,285,4767],
+[345,'SIFAS','Commerce de détail - Ameublement','Frédéric ARMAROLI',10064973,29,'MOUGINS',1449,906,1400,285,4040],
+[346,'VIANORD ENGINEERING *','Industrie - Impression','Riccardo DE CARIA',10033000,15,'CARROS',2167,903,1400,95,4565],
+[347,'ABCDIS','Grande Distribution','Benoit BOURASSIN',10017596,45,'NICE',1443,902,1400,475,4219],
+[348,'SWISSPORT EXECUTIVE SAS','Transports','Willi RUF',10013698,52,'NICE',1202,901,1400,570,4073],
+[349,'EMGC','Btp - Travaux Publics','Philippe RENAUDI',10000872,24,'STE AGNES',2160,900,1400,285,4745],
+[350,'HOTEL BELLES RIVES','Hôtellerie','Marianne ESTENE CHAUVIN',9951645,71,'JUAN LES PINS',1194,896,800,760,3650],
+[351,'LA PROVENCALE','Commerce de gros alimentaire','Clément DADIAN',9858341,27,'NICE',1420,887,800,285,3392],
+[352,'FRANCE BETON PROJECT','Btp - Construction','Gérard BENIELLI',9845100,83,'ST LAURENT DU VAR',2127,886,800,950,4763],
+[353,'SOPHIA ANTIPOLIS HABITAT *','Immobilier','Marguerite BLAZY',9841294,13,'ANTIBES',590,886,800,95,2371],
+[354,'NET 06 *','Services - Nettoyage bâtiments','Robert MURAIRE',9826206,495,'CAGNES SUR MER',1179,884,800,5795,8659],
+[355,'ATRIUM PAYSAGE','Services - Aménagements espaces verts','Emmanuel RATTO',9802165,68,'ANTIBES',1176,882,800,760,3618],
+[356,'LERO - INTERMARCHE','Grande distribution','Frédéric CANESTRIER',9747560,18,'LA ROQUETTE SUR SIAGNE',1404,877,800,190,3271],
+[357,'PUGEDIS - CARREFOUR MARKET','Grande distribution','Christophe ALEXANDRE',9728576,21,'PUGET THENIERS',1401,876,800,190,3266],
+[358,'VALSIAGNE','Commerce de gros - Jardinerie','Serge BERNARDI',9684515,31,'PEGOMAS',1395,872,800,285,3351],
+[359,'TRANSDEV ALPES MARITIMES','Transports','Sylvain JOANNON',9612745,144,'NICE',1154,865,800,1710,4529],
+[360,'CAP MARTIN DISTRIBUTION - U EXPRESS','Grande distribution','Christian MARIOTTI',9601172,26,'ROQUEBRUNE CAP MARTIN',1383,864,800,285,3332],
+[361,'HOTEL ASTON LA SCALA','Hôtellerie','André ATTIA',9592518,53,'NICE',1151,863,800,570,3384],
+[362,'DAZURE','Grande Distribution','Julien REGNAUD',9533357,25,'ST LAURENT DU VAR',1373,858,800,285,3316],
+[363,'SIFAM','Automobile - Motocycles','Pierre-Louis MANUEL',9483733,17,'ST LAURENT DU VAR',1366,854,800,190,3209],
+[364,'ALEXANDRE - CARREFOUR MARKET','Grande distribution','Patrick CARANTA',9398658,24,'ANTIBES',1353,846,800,285,3284],
+[365,'ZURETTI INTERIOR DESIGNERS SAS *','Nautisme - Architecture d\'intérieur','François ZURETTI',9286112,15,'NICE',1337,836,800,95,3068],
+[366,'FLORAL CONCEPT','Chimie de Synthèse et Naturelle','Fréderique REMY Jean-Pierre MIGNATELLI',9237852,13,'ST CEZAIRE SUR SIAGNE',1995,831,800,95,3722],
+[367,'MECCANOCAR FRANCE','Commerce de gros - Quincaillerie','Gilles CHARPENET',9218127,91,'ST LAURENT DU VAR',1327,830,800,1045,4002],
+[368,'MARINE MOTEURS COTE D\'AZUR','Commerce de détail - Sport','Jean GRAGLIA',9204715,24,'MANDELIEU LA NAPOULE',1325,828,800,285,3239],
+[369,'ITALPOLLINA FRANCE','Commerce de gros - Produits chimiques','Luca BONINI',9129974,18,'VALBONNE',1315,822,800,190,3126],
+[370,'FEDPA','Commerce de gros alimentaire','Bruno VERLHAC',9113997,31,'NICE',1312,820,800,285,3218],
+[371,'AZUR FRAGRANCES FRANCE','Chimie de Synthèse et Naturelle','Freytah BARON',9086115,51,'MOUANS SARTOUX',1963,818,800,570,4150],
+[372,'TRAFIC TECHNOLOGIE SYSTEME','Industrie - Matériels électriques','Remo CHIAVELLI',9038463,45,'CARROS',1952,813,800,475,4041],
+[373,' SOCIETE HOTELIERE DE LA COTE D\'AZUR','Restauration','David BAROKAS',9008000,30,'CANNES',1081,811,800,285,2977],
+[374,'COTE D\'AZUR DISTRIBUTION COADIS','Grande distribution','Gérard CALDIRONI',8998899,34,'ANTIBES',1296,810,800,380,3286],
+[375,' DREAM CAR PERFORMANCE','Automobile - Motocycles','Luc TEULER',8997269,2,'ST LAURENT DU VAR',1296,810,800,95,3000],
+[376,'VENETA CUCINE FRANCE','Commerce de gros - Biens domestiques','Adriano SERENO',8993484,8,'NICE',1295,809,800,95,2999],
+[377,'HOTEL AMBASSADEUR *','Hôtellerie','Judah BENDAYAN',8938000,46,'ANTIBES',1073,804,800,475,3152],
+[378,'CASINO DU PALAIS DE LA MEDITERRANEE','Casinos','Jean-Marc MASQUELIER',8909884,77,'NICE',1283,802,800,855,3740],
+[379,'AUGIER','Industrie - Equipements électriques','Gino COCCHI',8830646,46,'CARROS',1907,795,800,475,3977],
+[380,'LIBERNICA - INTERMARCHE *','Grande distribution','Williams ROSA',8817858,37,'NICE',1270,794,800,380,3243],
+[381,'PAAL SCARAMOZZINO','Commerce de gros - Minerais, métaux','Christine SCARAMOZZINO',8812403,26,'CONTES',1269,793,800,285,3147],
+[382,'AUCOP','Services - Evénementiel','Maxime MASSIERA',8793811,25,'Carros',1055,791,800,285,2932],
+[383,'APPROVISIONNEMENTS AGRICOLES JARDINS','Commerce de gros - Matériel agricole','Thierry FRUHAUFF',8750000,19,'ANTIBES',1260,787,800,190,3037],
+[384,'GRAVIC','Industrie - Marquage, identification produits','Olivier JACQUEMIN',8746369,49,'MOUANS SARTOUX',1889,787,800,570,4046],
+[385,'STE NOUVELLE DE L\'HOTEL ATLANTIC *','Hôtellerie','Angelo BOSCOLO',8736139,33,'NICE',1048,786,800,380,3015],
+[386,'CESSOLE - INTERMARCHE','Grande distribution','Charles CHICHE',8637263,31,'NICE',1244,777,800,285,3106],
+[387,' MARIAZUR - INTERMARCHE *','Grande distribution','Geoffrey BAYARD',8595310,25,'CANNES',1238,774,800,285,3096],
+[388,'T PLUS','Services - Intérim','Yvon GROSSO',8589314,203,'NICE',1031,773,800,2375,4979],
+[389,'JC MAT RIVIERA','Services - Location machines','Christophe JOLY',8582957,43,'COLOMARS',1030,772,800,475,3077],
+[390,'CAP GENERATEUR','Commerce de gros - Equipements divers','Lionel CADEC Philippe GOT',8567599,36,'CANNES',1234,771,800,380,3185],
+[391,'LAGARDERE','Commerce de gros - Biens domestiques','Frédéric MISSERI',8563326,21,'NICE',1233,771,800,190,2994],
+[392,' AZURADIOLOGIE','Etablissements de santé','Jean BAQUE',8547650,0,'NICE',1231,769,800,95,2895],
+[393,'ILEX *','Btp - Ascenseurs','Jean-Claude GEORGES',8473470,77,'ANTIBES',1830,763,800,855,4248],
+[394,'MICRO COMPUTER SERVICES','Commerce de gros - Informatique','Elias ABITBOL NAVARRO',8456926,17,'NICE',1218,761,800,190,2969],
+[395,'AA PACA','Commerce de détail - Optique','Patrice BARTHOME',8456000,46,'VALBONNE',1218,761,800,475,3254],
+[396,'FRANCE COLIS EXPRESS *','Transports','Romain GAYOT',8320494,45,'NICE',998,749,800,475,3022],
+[397,' REGIEPRO','Services aux entreprises','Philippine DI FEDE',8246434,4,'NICE',990,742,800,95,2627],
+[398,'MATIMPEXNICE','Commerce de gros alimentaire','Dominique CARELLO',8220174,26,'NICE',1184,740,800,285,3009],
+[399,'FREEDOM MARITIME','Commerce de détail - Sport','Peter WILLIAMS',8193668,16,'ANTIBES',1180,737,800,190,2907],
+[400,'ULADE - INTERMARCHE *','Grande distribution','Jean-Marc GROSSE',8191135,19,'LA GAUDE',1180,737,800,190,2907],
+[401,'MAISON RIVIERA','Commerce de détail - Parfumerie','Françoise FABRE',8186094,16,'GRASSE',1179,737,800,190,2906],
+[402,'HOTEL CAP ESTEL','Hôtellerie','Grant ROGERSON',8175932,47,'EZE',981,736,800,475,2992],
+[403,'ALLIANCE O *','Commerce de détail - Alimentaire','Laurence BADINO',8169774,6,'ST JEANNET',1176,735,800,95,2807],
+[404,'CLINIQUE DU PALAIS','Etablissements de santé','Yann COLEOU',8121219,65,'GRASSE',1169,731,800,760,3460],
+[405,'IMMOMEDIA COMMUNICATION','Communication - Médias - Culture','Jean-Pierre COHEN',8119884,45,'NICE',780,731,800,475,2785],
+[406,'BALLY GAMING AND SYSTEMS *','Technologies Information - Communication','Marco HERRERA',8080847,39,'NICE',776,727,800,380,2683],
+[407,'FERRET *','Commerce de détail - Horlogerie bijouterie','Auberi AUDION',8076217,25,'ST LAURENT DU VAR',1163,727,800,285,2975],
+[408,'FLYTRANS','Transports','Philippe LAMARCA',8059878,76,'BIOT',967,725,800,855,3348],
+[409,'IRIS PHARMA','Médical','Yann QUENTRIC',8051698,61,'LA GAUDE',1159,725,800,665,3349],
+[410,'WIT','Industrie - Equip. de contrôle','Georges DUFFAU',8028332,64,'NICE',1734,723,800,760,4017],
+[411,' DYNADMIC *','Communication - Médias - Culture','Stéphane BONJEAN',7985064,20,'MOUGINS',767,719,800,190,2475],
+[412,'HOTEL WEST END','Hôtellerie','Jean-François RICHOMME',7967440,42,'NICE',956,717,800,475,2948],
+[413,'JLEM - CARREFOUR MARKET','Grande distribution','Jérôme FAVILLI',7956589,28,'OPIO',1146,716,800,285,2947],
+[414,'MOUGINS SCHOOL','Services - Enseignement','Thomas SCHADLER',7950438,48,'MOUGINS',954,716,800,570,3040],
+[415,'ACOTHERM','Btp - Climatisation Traitement Air','Ange FERRACCI SARNIGUET',7921320,48,'ST JEANNET',1711,713,800,570,3794],
+[416,' DELUXE AUTO','Automobile - Motocycles','Guillaume LERUSTE',7916719,5,'LA ROQUETTE SUR SIAGNE',1140,713,800,95,2748],
+[417,'HARLEY DAVIDSON FACTORY','Automobile - Motocycles','Philippe EVARD',7912050,14,'CAGNES SUR MER',1139,712,800,95,2746],
+[418,'PATURLE NAUTIC','Nautisme','Jean-Claude PATURLE',7857993,18,'ANTIBES',1132,707,800,190,2829],
+[419,'EVICOM','Commerce de gros - Electronique','Yves MERENDA',7856520,36,'ST LAURENT DU VAR',1131,707,800,380,3018],
+[420,'MONACO MARINE ANTIBES','Nautisme - Réparations et maintenance','Chantal LEMETEYER',7848163,29,'ANTIBES',1130,706,800,285,2921],
+[421,'C P C P','Btp - Climatisation','Christophe BERNARDINI',7841091,76,'ST JEAN CAP FERRAT',1694,706,800,855,4054],
+[422,'LES JARDINERIES PETRUCCIOLI *','Commerce de détail - Fleurs, plantes','Gilles MOLLARD',7840871,20,'NICE',1129,706,800,190,2825],
+[423,'CASINOTIERE DU LITTORAL CANNOIS','Casinos','Alain FABRE',7808747,80,'CANNES',1124,703,800,950,3577],
+[424,'C I N Selarl','Etablissements de santé','François FINCKER',7778000,39,'MOUGINS',1120,700,800,380,3000],
+[425,'RAIBERTI - INTERMARCHE','Grande distribution','Jean GUIHAL',7772875,10,'NICE',1119,700,800,95,2714],
+[426,'PIOCH','Industrie - Fabrication matériels électriques','Olivier PIOCH',7751000,31,'CARROS',1674,698,800,285,3457],
+[427,'TRANSPORTS BLANCHI','Transports','Stéphane FARAUT BLANCHI',7716715,33,'CONTES',926,695,800,380,2801],
+[428,'CHATEAU DU DOMAINE ST MARTIN *','Hôtellerie','Philippe PERD',7679502,59,'VENCE',922,691,800,665,3078],
+[429,'HOTELIERE DU GRAND HOTEL','Hôtellerie','Jacqueline VEYRAC',7649128,87,'CANNES',918,688,800,950,3356],
+[430,'EXPLOITATION DES SURGELES D\'ANTIBES','Commerce de gros alimentaire','Roger KONDRACKI',7645139,10,'ANTIBES',1101,688,800,95,2684],
+[431,'CLINIQUE ST FRANCOIS','Etablissements de santé','Marie-France PANZANI Valentine GUERIN',7620260,94,'NICE',1097,686,800,1045,3628],
+[432,'INSTITUT PREVERT *','Services - Enseignement','Alejandro GARCIA IBANEZ',7565283,45,'ANTIBES',908,681,800,475,2864],
+[433,'ALPES MARITIMES EXPRESS','Transports','Eric CASTAINGT',7547023,28,'ST LAURENT DU VAR',906,679,800,285,2670],
+[434,'HOTEL DU PARVIS DE L\'EUROPE','Hôtellerie','François-Xavier BOURGOIS',7519183,57,'NICE',902,677,800,665,3044],
+[435,' MAJOREL','Industrie - Matières plastiques','Allal JNIOUI',7514095,4,'GRASSE',1623,676,800,95,3194],
+[436,'CARROSSOISE ENROBAGE RECYCLAGE MATERIAUX','Industrie','Laurent MANZON',7508115,5,'CARROS',1622,676,800,95,3192],
+[437,'NVIDIA DEVELOPMENT FRANCE','Technologies Information - Communication','Karen BURNS',7476000,14,'BIOT',718,673,800,95,2286],
+[438,'NISS VEHICULES INDUSTRIELS','Automobile - Motocycles','Philippe IPPOLITO',7460290,8,'VILLENEUVE LOUBET',1074,671,800,95,2641],
+[439,'FRAGRANCES ESSENTIELLES','Chimie de Synthèse et Naturelle','Jacques CHABERT',7447560,15,'MOUANS SARTOUX',1609,670,800,95,3174],
+[440,'V WAX *','Commerce de gros Quincaillerie d\'ameublement','Olivier RENALDI',7446137,14,'CAGNES SUR MER',1072,670,800,95,2637],
+[441,'DTV','Commerce de gros alimentaire','Nicolas COMBE',7350106,23,'NICE',1058,662,800,190,2710],
+[442,'N T M ALU *','Btp - Menuiserie','Stéphane AUBERT',7336947,21,'CARROS',1585,660,800,190,3235],
+[443,'COMPTOIR D\'EQUIPEMENT SANITAIRE','Btp - Fournitures plomberie chauffage','Dimitri TACCHINI',7333583,17,'NICE',1584,660,800,190,3234],
+[444,'CENTIPHARM','Chimie de Synthèse et Naturelle','David SIMONNET',7277558,40,'GRASSE',1572,655,800,475,3502],
+[445,'BEA (GROUPE LAURENT LACHKAR )','Automobile - Motocycles','Laurent LACHKAR',7246383,20,'NICE',1043,652,800,190,2686],
+[446,'MONTELEC','Btp - Electricité','Patrick MOULARD',7245022,40,'ANTIBES',1565,652,800,475,3492],
+[447,'MARMORINI DESIGN LA TRINITE','Commerce de gros Carrelages, sanitaire, parquet','Céline VALENTINI',7203253,14,'LA TRINITE',1037,648,800,95,2581],
+[448,' SYMPHONY COMMUNICATION SERVICES','Technologies Information - Communication','Eran BARAK',7179600,10,'BIOT',689,646,800,95,2230],
+[449,'BERMONT ET FILS','Btp - Extraction','Yves BERMONT',7173126,22,'COLOMARS',1549,646,800,190,3185],
+[450,'PAINDOR COTE D\'AZUR','Commerce de gros alimentaire','Ludovic BARRESI',7170446,34,'CARROS',1033,645,800,380,2858],
+[451,'ETABLISSEMENTS GIAMBAGLI','Commerce de gros alimentaire','Raymond GIAMBAGLI',7094756,13,'NICE',1022,639,800,95,2555],
+[452,'MODERN TELECOM *','Btp - Electricité','Aïda BEJAOUI',7092818,21,'LA ROQUETTE SUR SIAGNE',1532,638,800,190,3160],
+[453,'MICOCOULIER PEPINIERES STE MARGUERITE','Commerce de détail - Pépiniériste','Franck VIALE',7077686,35,'GRASSE',1019,637,800,380,2836],
+[454,'VOLT EUROPE FRANCE *','Technologies Information - Communication','Richard HERRING',7075462,75,'VALBONNE',679,637,800,855,2971],
+[455,'FRANCE MIROGLIO *','Industrie - Habillement','Stefano SIMONINI',7057000,61,'NICE',1524,635,800,665,3624],
+[456,' CANNES AQUAFRAIS','Commerce de gros alimentaire','Jean-Baptiste THIAULT',7040781,0,'CANNES',1014,634,800,95,2543],
+[457,'DOLBY FRANCE','Commerce de gros - Informatique','Grace CHU',7003584,39,'VALBONNE',1009,630,800,380,2819],
+[458,'ERICA','Technologies Information - Communication','Jean-Luc GIULIANO',6999817,30,'NICE',672,630,800,285,2387],
+[459,'PEF PLESTAN ET FILS','Services - Nettoyage bâtiments','Guy PLESTAN',6997686,96,'NICE',840,630,800,1140,3410],
+[460,'BIZON MATERIEL *','Commerce de gros - Machines construction','Matthieu BIZON',6937263,22,'GRASSE LE PLAN',999,624,800,190,2613],
+[461,'RIGUIZAC - CARREFOUR CONTACT','Grande distribution','Rizlane DUMAIRE',6879686,21,'ROQUEBILLIERE',991,619,800,190,2600],
+[462,' QUALCOMM FRANCE RFFE SARL','Architecture - Ingénierie - R&D','Peter HAGN',6866236,48,'VALBONNE',1483,618,800,570,3471],
+[463,'MERIDIONALE PLOMBERIE CHAUFFAGE','Btp - Installation eau et gaz','Philippe BAUDRAND',6706044,9,'MOUANS SARTOUX',1449,604,800,95,2947],
+[464,'GROUPE PROTECTOR *','Services aux entreprises','Philippe BETTINI',6691274,100,'ST LAURENT DU VAR',803,602,800,1140,3345],
+[465,'CENTILE TELECOM APPLICATIONS','Services - Programmation informatique','Bertrand POURCELOT',6592000,52,'VALBONNE',791,593,800,570,2754],
+[466,'PROMOGEN','Commerce de gros - Médical','Anne-Emmanuelle LUGRIN',6580064,51,'ANTIBES',948,592,800,570,2910],
+[467,'20 20 TECHNOLOGIES','Technologies Information - Communication','Phlippe LAZIOSI',6547033,35,'MOUANS SARTOUX',629,589,800,380,2398],
+[468,'VILLA DES COLLETTES','Médical','Jean-Paul SIRET',6506584,74,'CAGNES SUR MER',937,586,800,855,3178],
+[469,'TVL VOYAGES','Tourisme - Loisirs','Jean-Paul MACOCCO',6452851,10,'VILLENEUVE LOUBET',774,581,800,95,2250],
+[470,'COMPEX *','Industrie - Fermetures aluminium','Gérard VANDAMME',6439933,37,'PEGOMAS',1391,580,800,380,3151],
+[471,'CLAIREFONTAINE CANNES *','Commerce de détail - Sport','Franck VECILE',6429090,11,'CANNES',926,579,800,95,2399],
+[472,'LES JEANNETTES','Grande distribution','Catherine BERNARD',6426543,24,'ST JEANNET',925,578,800,285,2589],
+[473,'RIOULE - MC DONALD\'S','Restauration','Jean-Pierre ANDREIS',6405474,92,'VILLENEUVE LOUBET',769,576,800,1045,3190],
+[474,'ST CHRISTOPHE','Hôtellerie','Urs GASSMANN',6388664,69,'THEOULE SUR MER',767,575,800,760,2902],
+[475,'LA COLOMBE D\'OR','Hôtellerie','François ROUX',6365170,46,'ST-PAUL',764,573,800,475,2612],
+[476,'JET SCOOT LOISIRS','Automobile - Motocycles','Philippe CHARRIER',6330397,12,'MANDELIEU LA NAPOULE',912,570,800,95,2376],
+[477,'CONVERS TELEMARKETING','Services - Centre de contacts','Philippe DE GIBON',6300000,200,'NICE',756,567,800,2375,4498],
+[478,'SERVICE MAINTENANCE','Commerce de gros - Informatique','Didier BUTELLI',6281602,27,'VALBONNE',905,565,800,285,2555],
+[479,'SOCIETE NVELLE DES AUTOCARS SANTA AZUR','Transports','Laurent VERSCHELDE',6236510,41,'NICE',748,561,800,475,2585],
+[480,'APPOLONIA','Technologies Information - Communication','Laurent UGO Fabrice PAIRE',6219162,40,'ANTIBES',597,560,800,475,2432],
+[481,'APOJE','Commerce de gros - Informatique','Joël HEBRARD',6201886,18,'ST LAURENT DU VAR',893,558,800,190,2441],
+[482,'DIERICKX EVENTS','Services - Evénementiel','Shimsha DIERICKX',6182317,35,'CANNES LA BOCCA',742,556,800,380,2478],
+[483,' FERLAC','Restauration','Annie VISSIAN',6115585,48,'BEAULIEU SUR MER',734,550,800,570,2654],
+[484,' SBM FRANCE','Architecture - Ingenierie - R&D','Christophe ROUAN',6054000,13,'CARROS',872,545,800,95,2312],
+[485,'TEQUILA RAPIDO','Communication - Médias - Culture','Toufik LERARI',6006946,50,'NICE',577,541,800,570,2487],
+[486,'IPANEMA (GROUPE)','Communication - Médias - Culture','Michel DUPLESSIER',6000000,27,'NICE',576,540,800,285,2201],
+[487,' MA DISTRIBUTION - LEADER PRICE *','Grande distribution','Maher ZOUARI',5958613,36,'NICE',858,536,800,380,2574],
+[488,'KONI FRANCE','Commerce de gros Equipements automobiles','Emmanuel CAPRAIS',5950481,8,'VILLENEUVE LOUBET',857,536,800,95,2287],
+[489,'CIE DE CONSTRUCTION MEDITERRANEE','Btp - Maçonnerie générale','Paul VISINI',5940428,34,'NICE',1283,535,800,380,2998],
+[490,'STAR LIGHT','Commerce de gros - Electronique','Richard MAZIGH',5937843,15,'NICE',855,534,800,95,2284],
+[491,'VERNASSA ELECTRICITE','Industrie - Electricité','Olivier VERNASSA',5910587,45,'NICE',1277,532,800,475,3084],
+[492,'SOCIETE GRASSOISE DE PARFUMERIE *','Chimie de Synthèse et Naturelle','André TRUCHI',5888406,34,'GRASSE',1272,530,800,380,2982],
+[493,'AQUA MARINE SERVICE *','Tourisme - Loisirs','Arthur BOCHNO',5882478,10,'ST JEAN CAP FERRAT',706,529,800,95,2130],
+[494,'BONVENTRE VIANDES DISTRIBUTION *','Commerce de gros alimentaire','Sébastien BONVENTRE',5772812,29,'NICE',831,520,800,285,2436],
+[495,'2I020','Services - Intérim','Audrey FABRE',5724568,100,'ST LAURENT DU VAR',687,515,800,1140,3142],
+[496,'MAT - MCDONALD\'S','Restauration','Jennie IENZER',5702042,48,'NICE',684,513,800,570,2567],
+[497,'HOTEL LA PEROUSE','Hôtellerie','Bruno ROBERT',5520078,40,'NICE',662,497,800,475,2434],
+[498,'MICROMATIX','Btp - Portes et portails automatiques Contrôle d\'accès','Gilles RONZIER',5513665,37,'ANTIBES',1191,496,800,380,2867],
+[499,'TRANSPORTS AUTOMOBILES DE LA CA','Transports','Michel MAUREL',5315356,75,'CHATEAUNEUF',638,478,800,855,2771],
+[500,'GCC COTE D\'AZUR','Btp - Maçonnerie Gros œuvre','Michel PERROUD',5271000,18,'VILLENEUVE LOUBET',1139,474,800,190,2603]
+];
+
+const COMPANIES=RAW.map(r=>({rang:r[0],nom:r[1],secteur:r[2],dirigeant:r[3],ca:r[4],effectif:r[5],ville:r[6],dab:r[7],rc:r[8],do:r[9],fl:r[10],tot:r[11]}));
+const fmt=n=>Math.round(n).toLocaleString('fr-FR');
+const fmtM=n=>(n/1e6).toFixed(1)+' M€';
+const fmtK=n=>n>=1000?Math.round(n/1000)+'k€':n+'€';
+
+const s_tot=[...COMPANIES].sort((a,b)=>b.tot-a.tot);
+const Y1=s_tot.slice(5,130).slice(0,25).reduce((s,c)=>s+Math.round(c.tot*.65),0);
+const _y2t=s_tot.slice(30,200).slice(0,45);
+const Y2=Y1+_y2t.reduce((s,c)=>s+Math.round(c.tot*.72),0);
+const _y3t=s_tot.slice(70,498).slice(0,65);
+const Y3=Y2+_y3t.reduce((s,c)=>s+Math.round(c.tot*.75),0);
+const TOTAL_POT=COMPANIES.reduce((s,c)=>s+c.tot,0);
+const Y1T=s_tot.slice(5,130).slice(0,25);
+const Y2T=_y2t;
+const Y3T=_y3t;
+
+let curPage=1,sortCol='rang',sortDir=1,fSearch='',fSect='',fVille='';
+const PS=25;
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='dash')renderCharts();
+  if(id==='ciblage')renderTable();
+  if(id==='plan')renderPlan();
+  if(id==='secteurs')renderSecteurs();
+}
+
+/* ── DASHBOARD ─────────────────────────────────────────── */
+function initDash(){
+  document.getElementById('kpi-grid').innerHTML=`
+    <div class="kpi kpi-blue"><div class="kpi-label">Entreprises ciblées</div><div class="kpi-val">498</div><div class="kpi-sub">Côte d'Azur — Top 500 CA</div></div>
+    <div class="kpi kpi-amber"><div class="kpi-label">Commission potentielle totale</div><div class="kpi-val">${fmtM(TOTAL_POT)}</div><div class="kpi-sub">Si 100% du portefeuille</div></div>
+    <div class="kpi kpi-green"><div class="kpi-label">Objectif An 3 — 2028</div><div class="kpi-val">${fmtM(Y3)}</div><div class="kpi-sub">135 clients conquis</div></div>
+    <div class="kpi"><div class="kpi-label">Commission moy. Top 50</div><div class="kpi-val">${fmtK(Math.round(COMPANIES.slice(0,50).reduce((s,c)=>s+c.tot,0)/50))}</div><div class="kpi-sub">Par entreprise / an</div></div>`;
+
+  document.getElementById('top15').innerHTML=`<thead><tr>
+    <th>N°</th><th>Entreprise</th><th>Secteur</th><th>Ville</th><th class="num">CA</th>
+    <th class="num" style="color:#185FA5">DAB</th><th class="num" style="color:#BA7517">RC</th>
+    <th class="num" style="color:#3B6D11">D&O</th><th class="num" style="color:#993C1D">Flotte</th>
+    <th class="num" style="color:#185FA5">Total/an</th></tr></thead><tbody>
+    ${COMPANIES.slice(0,15).map(c=>`<tr>
+      <td style="color:#9ca3af">${c.rang}</td>
+      <td style="font-weight:600">${c.nom}</td>
+      <td style="color:#6b7280;font-size:11px">${c.secteur.substring(0,30)}</td>
+      <td style="font-size:11px">${c.ville}</td>
+      <td class="num" style="font-size:11px">${fmtM(c.ca)}</td>
+      <td class="num">${fmt(c.dab)}€</td><td class="num">${fmt(c.rc)}€</td>
+      <td class="num">${fmt(c.do)}€</td><td class="num">${fmt(c.fl)}€</td>
+      <td class="num" style="font-weight:700;color:#185FA5">${fmt(c.tot)}€</td>
+    </tr>`).join('')}</tbody>`;
+  renderCharts();
+}
+
+let chartsBuilt=false;
+function renderCharts(){
+  if(chartsBuilt)return; chartsBuilt=true;
+  const t100=COMPANIES.slice(0,100);
+  const sd=t100.reduce((s,c)=>s+c.dab,0),sr=t100.reduce((s,c)=>s+c.rc,0),
+        sdo=t100.reduce((s,c)=>s+c.do,0),sf=t100.reduce((s,c)=>s+c.fl,0);
+  document.getElementById('pie-leg').innerHTML=
+    [['#185FA5','DAB',sd],['#BA7517','RC Pro',sr],['#3B6D11','D&O',sdo],['#993C1D','Flotte',sf]]
+    .map(([c,l,v])=>`<span class="legend-item"><span class="legend-dot" style="background:${c}"></span>${l} — ${fmtM(v)}</span>`).join('');
+  new Chart(document.getElementById('pieChart'),{type:'doughnut',data:{labels:['DAB','RC Pro','D&O','Flotte'],datasets:[{data:[sd,sr,sdo,sf],backgroundColor:['#185FA5','#BA7517','#3B6D11','#993C1D'],borderWidth:3,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmt(c.raw)}€`}}}}});
+  const sec={};
+  COMPANIES.forEach(c=>{const s=c.secteur.split(' - ')[0].substring(0,16);sec[s]=(sec[s]||0)+c.tot;});
+  const t8=Object.entries(sec).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  new Chart(document.getElementById('sectChart'),{type:'bar',data:{labels:t8.map(s=>s[0]),datasets:[{label:'Commission',data:t8.map(s=>s[1]),backgroundColor:'#185FA5',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${fmt(c.raw)}€`}}},scales:{x:{ticks:{callback:v=>fmtK(v)},grid:{color:'rgba(128,128,128,.08)'}},y:{grid:{display:false},ticks:{font:{size:11}}}}}});
+  new Chart(document.getElementById('planChart'),{type:'bar',data:{labels:['Année 1 — 2026','Année 2 — 2027','Année 3 — 2028'],datasets:[{label:'Récurrent',data:[0,Y1,Y2],backgroundColor:'#185FA5',borderRadius:4,stack:'s'},{label:'Nouvelles conquêtes',data:[Y1,Y2-Y1,Y3-Y2],backgroundColor:'#BA7517',borderRadius:4,stack:'s'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmtM(c.raw)}`}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,ticks:{callback:v=>fmtM(v)},grid:{color:'rgba(128,128,128,.08)'}}}}});
+}
+
+/* ── TABLE CIBLAGE ─────────────────────────────────────── */
+function getFiltered(){
+  let d=[...COMPANIES];
+  if(fSearch){const q=fSearch.toLowerCase();d=d.filter(c=>c.nom.toLowerCase().includes(q)||c.ville.toLowerCase().includes(q)||c.secteur.toLowerCase().includes(q));}
+  if(fSect)d=d.filter(c=>c.secteur===fSect);
+  if(fVille)d=d.filter(c=>c.ville===fVille);
+  d.sort((a,b)=>{const v=a[sortCol]>b[sortCol]?1:a[sortCol]<b[sortCol]?-1:0;return v*sortDir;});
+  return d;
+}
+function renderTable(){
+  const sects=[...new Set(COMPANIES.map(c=>c.secteur))].sort();
+  const villes=[...new Set(COMPANIES.map(c=>c.ville))].sort();
+  const sf=document.getElementById('sectFilter');
+  if(sf.options.length<=1)sects.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s.substring(0,44);sf.appendChild(o);});
+  sf.value=fSect;
+  const vf=document.getElementById('villeFilter');
+  if(vf.options.length<=1)villes.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;vf.appendChild(o);});
+  vf.value=fVille;
+  const filtered=getFiltered();
+  const total=filtered.length,pages=Math.ceil(total/PS)||1,page=Math.min(curPage,pages);
+  const data=filtered.slice((page-1)*PS,page*PS);
+  document.getElementById('filter-count').innerHTML=`<strong>${total}</strong> entreprises · Potentiel : <strong style="color:#185FA5">${fmt(filtered.reduce((s,c)=>s+c.tot,0))}€</strong>`;
+  ['rang','nom','secteur','ville','ca','effectif','dab','rc','do','fl','tot'].forEach(c=>{const el=document.getElementById('s-'+c);if(el)el.textContent=sortCol===c?(sortDir===1?'↑':'↓'):'';});
+  document.getElementById('main-tbody').innerHTML=data.map(c=>`<tr>
+    <td style="color:#9ca3af;font-size:12px">${c.rang}</td>
+    <td style="font-weight:600;max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis" title="${c.nom}">${c.nom}</td>
+    <td style="color:#6b7280;font-size:11px;max-width:120px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${c.secteur}</td>
+    <td style="font-size:12px">${c.ville}</td>
+    <td class="num" style="font-size:11px">${fmtM(c.ca)}</td>
+    <td class="num" style="font-size:11px">${c.effectif||'–'}</td>
+    <td class="num" style="font-size:11px;color:#185FA5">${fmt(c.dab)}€</td>
+    <td class="num" style="font-size:11px;color:#BA7517">${fmt(c.rc)}€</td>
+    <td class="num" style="font-size:11px;color:#3B6D11">${fmt(c.do)}€</td>
+    <td class="num" style="font-size:11px;color:#993C1D">${fmt(c.fl)}€</td>
+    <td class="num" style="font-weight:700;color:#185FA5;font-size:13px">${fmt(c.tot)}€</td>
+  </tr>`).join('');
+  document.getElementById('page-info').textContent=`Page ${page} / ${pages} (${total} résultats)`;
+  document.getElementById('btn-prev').disabled=page<=1;
+  document.getElementById('btn-next').disabled=page>=pages;
+}
+function applyFilter(){fSearch=document.getElementById('searchInput').value;fSect=document.getElementById('sectFilter').value;fVille=document.getElementById('villeFilter').value;curPage=1;renderTable();}
+function sortBy(col){if(sortCol===col)sortDir*=-1;else{sortCol=col;sortDir=-1;}renderTable();}
+function changePage(d){curPage+=d;renderTable();}
+
+/* ── PLAN 3 ANS ────────────────────────────────────────── */
+function renderPlan(){
+  const pct1=Math.round(Y1/TOTAL_POT*100),pct2=Math.round(Y2/TOTAL_POT*100),pct3=Math.round(Y3/TOTAL_POT*100);
+  document.getElementById('plan-kpi').innerHTML=`
+    <div class="kpi kpi-blue"><div class="kpi-label">An 1 — 2026</div><div class="kpi-val">${fmtM(Y1)}</div><div class="kpi-sub">25 nouveaux clients</div></div>
+    <div class="kpi kpi-amber"><div class="kpi-label">An 2 — 2027</div><div class="kpi-val">${fmtM(Y2)}</div><div class="kpi-sub">+45 nouveaux · 70 total</div></div>
+    <div class="kpi kpi-green"><div class="kpi-label">An 3 — 2028</div><div class="kpi-val">${fmtM(Y3)}</div><div class="kpi-sub">+65 nouveaux · 135 total</div></div>
+    <div class="kpi"><div class="kpi-label">Croissance An1→An3</div><div class="kpi-val">×${(Y3/Y1).toFixed(1)}</div><div class="kpi-sub">Effet portefeuille cumulatif</div></div>`;
+  function py(title,badge,bc,desc,targets,newN,totN,ca,pct,taux){
+    return `<div class="plan-year">
+    <div class="py-hdr"><div class="py-title">${title}</div><span class="badge ${bc}">${badge}</span></div>
+    <div class="plan-grid">
+      <div class="plan-cell"><div class="pc-label">Nouvelles signatures</div><div class="pc-val" style="color:#185FA5">${newN} clients</div><div class="pc-sub">Taux conversion ${taux}%</div></div>
+      <div class="plan-cell"><div class="pc-label">Portefeuille total</div><div class="pc-val">${totN} clients</div><div class="pc-sub">Cumulatif</div></div>
+      <div class="plan-cell"><div class="pc-label">CA courtage annuel</div><div class="pc-val" style="color:#BA7517">${fmtM(ca)}</div><div class="pc-sub">Commissions IARD</div></div>
+      <div class="plan-cell"><div class="pc-label">% potentiel adressé</div><div class="pc-val">${pct}%</div><div class="pc-sub"><div class="progbar"><div class="progbar-fill" style="width:${pct}%"></div></div></div></div>
+    </div>
+    <p class="plan-desc">${desc}</p>
+    <div class="tbl-wrap"><table><thead><tr><th>Rang</th><th>Entreprise prioritaire</th><th>Secteur</th><th>Ville</th><th class="num">Commission estimée</th></tr></thead>
+    <tbody>${targets.slice(0,6).map(c=>`<tr>
+      <td style="color:#9ca3af">${c.rang}</td><td style="font-weight:600">${c.nom}</td>
+      <td style="color:#6b7280;font-size:11px">${c.secteur.substring(0,35)}</td>
+      <td style="font-size:11px">${c.ville}</td>
+      <td class="num" style="color:#185FA5;font-weight:700">${fmt(c.tot)}€/an</td>
+    </tr>`).join('')}
+    <tr><td colspan="5" style="text-align:center;color:#9ca3af;font-size:11px;padding:8px">+ ${Math.max(0,targets.length-6)} autres entreprises cibles dans ce pipeline...</td></tr>
+    </tbody></table></div></div>`;
+  }
+  document.getElementById('plan-years').innerHTML=
+    py('Année 1 — 2026 : Conquête Grands Comptes Prioritaires','🎯 Phase 1 — Lancement','badge-blue',
+       'Focus sur les 130 premiers rangs (fort potentiel multi-branches). Secteurs prioritaires : Chimie/Parfumerie (Grasse), Industrie (Carros/Sophia), BTP (Nice). Approche : audit exposition risque gratuit + benchmarking primes marché + démonstration économies. Objectif 120 RDV qualifiés → 25 signatures.',
+       Y1T,25,25,Y1,pct1,20)+
+    py('Année 2 — 2027 : Accélération et Consolidation','🚀 Phase 2 — Accélération','badge-amber',
+       'Fidélisation des 25 clients An 1 (taux rétention cible 90%). Prospection élargie aux rangs 31-200 par clusters sectoriels (Sophia Tech, Hôtellerie Cannes, Nautisme Antibes). Développement D&O sur ETI. Cross-sell systématique : objectif 3 branches/client.',
+       Y2T,45,70,Y2,pct2,25)+
+    py('Année 3 — 2028 : Industrialisation et Récurrence','🏆 Phase 3 — Industrialisation','badge-green',
+       'Extension aux PME (rangs 71-498). Revues de portefeuille annuelles. Système de recommandation inter-clients. Suivi CRM d\'échéances. Objectif taux multi-branches > 3,2 par client. Constitution d\'un actif portefeuille valorisable.',
+       Y3T,65,135,Y3,pct3,30);
+}
+
+/* ── ANALYSE SECTORIELLE ───────────────────────────────── */
+function renderSecteurs(){
+  const sd={};
+  COMPANIES.forEach(c=>{const s=c.secteur;if(!sd[s])sd[s]={n:0,ca:0,tot:0,dab:0,rc:0,do:0,fl:0};sd[s].n++;sd[s].ca+=c.ca;sd[s].tot+=c.tot;sd[s].dab+=c.dab;sd[s].rc+=c.rc;sd[s].do+=c.do;sd[s].fl+=c.fl;});
+  const rows=Object.entries(sd).sort((a,b)=>b[1].tot-a[1].tot);
+  document.getElementById('sect-content').innerHTML=`<div class="tbl-wrap"><table>
+    <thead><tr><th>Secteur</th><th class="num">Nb</th><th class="num">CA total</th>
+    <th class="num" style="color:#185FA5">Comm. DAB</th><th class="num" style="color:#BA7517">Comm. RC</th>
+    <th class="num" style="color:#3B6D11">Comm. D&O</th><th class="num" style="color:#993C1D">Comm. Flotte</th>
+    <th class="num" style="color:#185FA5">Total potentiel</th><th class="num">Moy/ent.</th></tr></thead>
+    <tbody>${rows.map(([s,v],i)=>`<tr>
+      <td style="font-weight:500;max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${s}</td>
+      <td class="num">${v.n}</td><td class="num" style="font-size:11px">${fmtM(v.ca)}</td>
+      <td class="num" style="font-size:11px;color:#185FA5">${fmt(v.dab)}€</td>
+      <td class="num" style="font-size:11px;color:#BA7517">${fmt(v.rc)}€</td>
+      <td class="num" style="font-size:11px;color:#3B6D11">${fmt(v.do)}€</td>
+      <td class="num" style="font-size:11px;color:#993C1D">${fmt(v.fl)}€</td>
+      <td class="num" style="font-weight:700;color:#185FA5">${fmt(v.tot)}€</td>
+      <td class="num" style="color:#6b7280">${fmt(Math.round(v.tot/v.n))}€</td>
+    </tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ── INIT ──────────────────────────────────────────────── */
+document.getElementById('dateGen').textContent=new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
+initDash();
+</script>
+</body>
+</html>
